@@ -1,0 +1,18 @@
+paper_label	paper_section	claim_summary	lean_declaration	status
+thm:polytopes	Section 1 / 4.4	Theorem 1.1: Polytope illumination bound I(P) <= 2^d and parallelotope equality case	HadwigerCommonVertex.Paper.theorem_1_1; HadwigerCommonVertex.Registry.theorem_1_1	proved
+thm:integrated	Section 1 / 3	Theorem 1.2: Integrated odd-component bound and slot-penalty upper bounds	HadwigerCommonVertex.Paper.theorem_1_2; HadwigerCommonVertex.Registry.theorem_1_2	proved
+cor:trifree	Section 1 / 3	Corollary 1.3: Triangle-free envelope comparison (weak and strict)	HadwigerCommonVertex.Paper.corollary_1_3; HadwigerCommonVertex.Registry.corollary_1_3	proved
+thm:decomp-part1	Section 1 / 3	Theorem 1.4(1): Non-perfect remainder and easy-case reduction (weak and strict)	HadwigerCommonVertex.DecompPart1.theorem_1_4_part1_proof	proved
+thm:decomp	Section 1 / 4.3	Theorem 1.4(2): Full component aggregation including side partitions (not formalized in this partial release)		not_formalized
+thm:vcover	Section 1 / 4.1	Theorem 1.5: Allowed-edge vertex cover criterion	HadwigerCommonVertex.Paper.theorem_1_5; HadwigerCommonVertex.Registry.theorem_1_5	proved
+thm:sparse	Section 1 / 4.2	Theorem 1.6: Sparse variable barriers criterion	HadwigerCommonVertex.Paper.theorem_1_6; HadwigerCommonVertex.Registry.theorem_1_6	proved
+thm:sides	Section 5	Theorem 5.1: Side partitions criterion and dominated-leaf persistence (not formalized in this partial release)		not_formalized
+lem:finite	Section 2	Lemma 2.1: Finite-sample envelope reduction and strict exposure	HadwigerCommonVertex.FiniteReduction.lemma_finite_reduction; HadwigerCommonVertex.FiniteReduction.lemma_finite_exposure	proved
+lem:midpoint	Section 2	Lemma 2.2: Midpoint blocking and directed shift graph	HadwigerCommonVertex.MidpointRoles.lemma_midpoint_blocker; HadwigerCommonVertex.MidpointRoles.lemma_midpoint_unblocked; HadwigerCommonVertex.MidpointRoles.lemma_midpoint_digraph; HadwigerCommonVertex.MidpointRoles.two_mul_activeOutputs_eq	proved
+lem:roles	Section 2	Lemma 2.3: Terminal reversal, role suppression, and extra outputs	HadwigerCommonVertex.MidpointRoles.lemma_roles	proved
+lem:patch	Section 2	Lemma 2.4: Supporting slacks and exclusive patches	HadwigerCommonVertex.Patches.lemma_supporting_slack; HadwigerCommonVertex.Patches.lemma_exclusive_patch; HadwigerCommonVertex.Patches.lemma_multi_neighbor_patch	proved
+sec:ge	Section 3	Self-contained Tutte-Berge formula and Gallai-Edmonds structure theorem	HadwigerCommonVertex.GallaiEdmonds.tutte_berge; HadwigerCommonVertex.GallaiEdmonds.gallai_edmonds_structure; HadwigerCommonVertex.GallaiEdmonds.minLights_eq_card_sub_maxMatchingSize	proved
+lem:leaf	Section 4.2	Lemma 4.1: Dominated-leaf reduction	HadwigerCommonVertex.SparseBarrier.lemma_leaf_part1; HadwigerCommonVertex.SparseBarrier.lemma_leaf_part2	proved
+prop:sparse-comp	Section 4.2	Proposition 4.2: Component count for sparse variable barriers	HadwigerCommonVertex.SparseBarrier.prop_sparse_weak_general; HadwigerCommonVertex.SparseBarrier.prop_sparse_strict	proved
+lem:geom-sides	Section 5.1	Lemma 5.2: Short partners, double targets, affine squares, and crossing-upgrade bound	HadwigerCommonVertex.SidesGeom.shortPartner_unique; HadwigerCommonVertex.SidesGeom.reciprocal_imp_shortPartner; HadwigerCommonVertex.SidesGeom.double_target_eq; HadwigerCommonVertex.SidesGeom.double_target_half_bound; HadwigerCommonVertex.SidesGeom.affine_square_exclusion; HadwigerCommonVertex.SidesGeom.converse_crossing_upgrade_bound	proved
+lem:runs	Section 5.2	Lemma 5.3(1): Minimum selection counts and group matching inequality	HadwigerCommonVertex.SidesRuns.sidesBalance_sum_eq; HadwigerCommonVertex.SidesRuns.sides_group_matching_ineq; HadwigerCommonVertex.SidesRuns.lemma_runs_min_selections	proved

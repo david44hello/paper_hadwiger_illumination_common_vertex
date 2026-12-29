@@ -1,0 +1,7 @@
+NOTICE
+
+All rights reserved for our own Lean sources and their documentation, see LICENSE.
+
+External dependencies and included libraries retain their own terms:
+- Mathlib4 (v4.37.1), Apache License 2.0.
+- `HadwigerNoTriple/*`: from Dave Goel, "Hadwiger's (1957) Illumination Conjecture Holds for Polytopes Where No Direction Illuminates Three Vertices" (version 2, Zenodo doi:10.5281/zenodo.25725662, Copyright (C) Dave Goel 2026--now).

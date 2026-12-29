@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "HadwigerCommonVertex.Registry.theorem_1_1",
+    "HadwigerCommonVertex.Registry.theorem_1_2",
+    "HadwigerCommonVertex.Registry.corollary_1_3",
+    "HadwigerCommonVertex.Registry.theorem_1_5",
+    "HadwigerCommonVertex.Registry.theorem_1_6"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
