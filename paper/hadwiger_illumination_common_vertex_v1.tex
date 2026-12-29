@@ -1,0 +1,2879 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Polytopes Whose Pairwise Co-Illuminated Vertex Triples All Share Two Vertices Satisfy Hadwiger's (1957) Illumination Conjecture},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\conv}{\operatorname{conv}}
+
+\title[Illumination when all compatible vertex triples share two vertices]{Polytopes Whose Pairwise Co-Illuminated Vertex Triples All Share Two Vertices Satisfy Hadwiger's (1957) Illumination Conjecture}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A20; Secondary 52C17, 52B11, 05C70}
+\keywords{Hadwiger illumination conjecture, illumination number, polytopes, antipodal points, volume of unions of translates, matchings, Gallai--Edmonds decomposition, parallelotopes}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25744263}{December 29, 2026, 07:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/XNXNN.NTSVG}{mathpreprints.org/XNXNN.NTSVG}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Hadwiger's illumination conjecture says that the boundary of every convex body in $\mathbb{R}^d$ can be illuminated by at most $2^d$ directions, and that only parallelotopes need all $2^d$. Call two vertices of a polytope compatible, or co-illuminated, if one direction illuminates both. We prove the conjecture for every polytope that has two vertices $q$ and $y$ such that any three pairwise compatible vertices include both $q$ and $y$. For the bound $2^d$ alone it is enough that no direction illuminates three vertices other than $q$. More generally, let $C$ be a finite set of boundary points of a convex body $K$, no three of them pairwise compatible, and let $Z$ consist of $C$ and one more boundary point. We compare the minimum number $m(Z)$ of directions that illuminate $Z$ with the volume of $K+Z$ divided by the volume of $K$, and with the least mass $V_\mu(Z)$ of a measure that majorizes all translates, by points of $Z$, of a probability measure $\mu$ on the interior of $K$. We reduce the inequality $m(Z)\le V_\mu(Z)$, and its strict form, to the connected components of a graph on a part of $C$, and we prove the inequality under each of three conditions that can be checked on every component separately. The main tool is a lower bound, for any finite number of additional points, in terms of the odd components of the graph that remains on the points of $C$ not illuminated from the additional ones. Without such conditions the inequality remains open, and so does the general conjecture.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/XNXNN.NTSVG}{mathpreprints.org/XNXNN.NTSVG} and \href{https://github.com/david44hello/paper_hadwiger_illumination_common_vertex/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 07:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25744263}{doi:10.5281/zenodo.25744263} (latest \href{https://doi.org/10.5281/zenodo.25744262}{25744262}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hadwiger_illumination_common_vertex/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_hadwiger_illumination_common_vertex/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction and main results}\label{sec:intro}
+
+A convex body is a compact convex set with nonempty interior. Hadwiger's
+illumination conjecture says that the boundary of every convex body in $\R^d$
+can be illuminated by at most $2^d$ directions, and that only parallelotopes
+need all $2^d$. Hadwiger \cite{H} asked the question in 1957 for coverings by
+translates of the interior, Gohberg and Markus \cite{GM} stated the conjecture
+for coverings by smaller homothetic copies, and Boltyanski \cite{Bo} proved
+that the least number of such copies equals the number of directions. Levi
+\cite{L} settled the plane, and Aiger, Har-Peled and \v{Z}u\v{z}i\'c \cite{AHZ}
+proved the bound $8$ in dimension three. In every dimension Gorodzha \cite{Go}
+proved the sharp bound $2^d$, with its equality case, for fractional
+illumination, and Korsky \cite{Ko} proved the bound $Cd\,2^d$ with an absolute
+constant $C$.
+
+For a polytope it is enough to illuminate the vertices. The conjecture holds
+for every polytope in which no direction illuminates three vertices
+\cite{D}. Here we allow such triples, provided that every one of them contains
+the same vertex $q$. This suffices for the bound $2^d$. For the equality case we
+fix a second common vertex as well.
+
+
+Throughout, $K\subset\R^d$ ($d\ge 1$) is a compact convex body with nonempty
+interior $U$. A nonzero vector $v\in\R^d$ \emph{illuminates} (or
+\emph{lights}) a boundary point $z\in\partial K$ if $z+\varepsilon v\in U$
+for some $\varepsilon>0$. The \emph{illumination number} $I(K)$ is the least number of
+directions that together illuminate every point of $\partial K$. For a finite subset $Z\subset\partial K$, write
+$m(Z)$ for the minimum number of illuminating directions that together illuminate every
+point of $Z$, with $m(\emptyset)=0$. A subset of $Z$ is \emph{lit} if a
+single direction illuminates all of its points. Two distinct points
+$i,j\in Z$ are \emph{compatible} if $\{i,j\}$ is lit; equivalently, the
+open translates $U+i$ and $U+j$ intersect. Indeed, if $u+i=u'+j$ with
+$u,u'\in U$, then $v=u'-i=u-j$ satisfies $i+v=u'\in U$ and $j+v=u\in U$;
+conversely, if $i+\varepsilon v\in U$ and $j+\varepsilon v\in U$ with
+$\varepsilon>0$, then $(i+\varepsilon v)+j=(j+\varepsilon v)+i\in
+(U+j)\cap(U+i)$. By convex separation of the open convex set $U-U$ from
+$i-j$, two distinct boundary points $i,j\in\partial K$ are incompatible
+precisely when they are \emph{antipodal}, meaning there exists a
+\emph{normalized affine functional} $f:\R^d\to\R$ with range $[0,1]$ on
+$K$ (hence $f(U)=(0,1)$) satisfying $f(i)=1$ and $f(j)=0$.
+
+\subsection*{Polytopes}
+Let $P$ be a polytope and let $Z$ be its set of vertices. A direction that
+illuminates a vertex also illuminates every boundary point that has a positive
+coefficient at this vertex in some convex combination of the vertices. Hence
+$I(P)=m(Z)$.
+
+\begin{theorem}[Polytopes]\label{thm:polytopes}
+Let $P$ be a $d$-dimensional polytope, and let $q$ be one of its vertices.
+\begin{enumerate}
+\item If no direction illuminates three vertices of $P$ other than $q$, then
+      $I(P)\le 2^d$.
+\item If $P$ has another vertex $y$ such that any three pairwise compatible
+      vertices of $P$ include both $q$ and $y$, then $I(P)\le 2^d$, with
+      equality precisely when $P$ is a parallelotope.
+\end{enumerate}
+\end{theorem}
+
+Part~(1) follows in a few lines from the theorem of \cite{D}, and so does the
+bound $2^d$ in~(2). What is new in~(2) is the equality case, the second half of
+the conjecture. The short argument does not give it, because the additional
+vertex $q$ can cost one more direction and add only little volume. We therefore
+compare the number of directions with a volume, for all vertices together.
+This comparison is the subject of the paper. We study it for finite sets of
+boundary points and for all probability measures on the interior, and the
+hypothesis in~(2) is the simplest of several sufficient conditions
+(Theorems~\ref{thm:vcover}, \ref{thm:sparse} and~\ref{thm:sides}).
+
+For example, cut a small corner off the cube $[0,1]^3$. The only three pairwise
+compatible vertices of the resulting polytope are the three new ones, and one
+direction illuminates all three. So~(2) applies, although some direction
+illuminates three vertices. (This polytope is also covered by another theorem
+of \cite{D}, on bodies with $2^d-1$ pairwise antipodal points. Part~(2) assumes
+no such points.)
+
+\subsection*{Volumes and envelopes of translates}
+
+For a Borel probability measure $\mu$ concentrated on $U$ (so $\mu(U)=1$)
+and any finite set $Z\subset\partial K$, let $\mu_z$ be the translate of $\mu$ by $z\in Z$ (the pushforward of
+$\mu$ under $t\mapsto t+z$). Define the \emph{envelope mass} $V_\mu(Z)$
+as the infimum of $\nu(\R^d)$ over all nonnegative Borel measures $\nu$
+with $\nu\ge\mu_z$ for every $z\in Z$; equivalently, setting
+$\lambda=\sum_{z\in Z}\mu_z$ and $f_z=d\mu_z/d\lambda$,
+\[
+ V_\mu(Z)=\int_{\R^d}\max_{z\in Z} f_z(x)\,d\lambda(x),
+\]
+with $V_\mu(\emptyset)=0$. When $\mu$ is normalized Lebesgue measure on
+$U$, we have $V_\mu(Z)=\operatorname{vol}(U+Z)/\operatorname{vol}(U)\le
+2^d$ because $U+z\subset 2K$ for all $z\in\partial K$. Thus the inequality $V_\mu(Z)\ge m(Z)$ implies $m(Z)\le 2^d$, and strict
+inequality for $Z$ in convex position whenever $Z$ has a compatible pair
+forces equality $m(Z)=2^d$ (for $Z$ in convex position) to occur only
+when $Z$ is pairwise antipodal.
+
+For any finite graph $F$, write $\odd(F)$ for the number of odd-order
+connected components of $F$ (including isolated vertices), with
+$\odd(\emptyset)=0$. By convention, the empty graph has a perfect
+matching.
+
+We say that $Z$ is \emph{in convex position} if no point $z\in Z$ lies
+in $\conv(Z\setminus\{z\})$, and that $\mu$ has \emph{full interior
+support} if $\mu(\Omega)>0$ for every nonempty open subset $\Omega\subseteq U$.
+By the \emph{strictness hypotheses} for $(Z,\mu)$ we mean that $Z$ is in
+convex position, $Z$ contains at least one compatible pair, and $\mu$
+has full interior support.
+
+Throughout this paper, $Q$ and $C$ are finite disjoint subsets of
+$\partial K$ such that the compatibility graph $G$ on $C$ is
+\emph{triangle-free} (no three points of $C$ are pairwise compatible,
+and in particular no direction illuminates three points of $C$). We call the
+points of $C$ \emph{labels}, the points of $Q$ \emph{contacts}, and the points $t+i$ with
+$t\in U$ and $i\in C$ \emph{outputs}. (Note
+that if $Q$ and $A\subset\partial K$ overlap in Theorem~\ref{thm:integrated}
+below, every shared point $y\in Q\cap A$ is automatically lit by $t-y$
+and every incident edge is blocked by $q=y$, so replacing $A$ by
+$A\setminus Q$ leaves $V_\mu(Q\cup A)-V_\mu(Q)$, $W_A(t)$, $H[W_A(t)]$,
+and all eligible slots unchanged.) Define
+the \emph{unblocked subgraph} $H\subseteq G$ on $C$ by retaining an edge
+$ij\in E(G)$ if and only if
+\[
+ i+j-q\notin K\qquad\text{for every }q\in Q.
+\]
+A point $q\in Q$ with $i+j-q\in K$ is a \emph{blocker} of $ij$. An edge
+$ij\in E(G)$ is \emph{supported} by $q\in Q$, and $\{i,j\}$ is a \emph{supported
+pair}, if $\{i,j,q\}$ is lit by a
+single direction. Every blocker of $ij$ is compatible with both $i$ and
+$j$ (Lemma~\ref{lem:midpoint}), though a blocker need not support $ij$,
+and a supported edge may still belong to $H$.
+
+For any subset $A\subseteq C$ and any $t\in U$, let
+\[
+ I_A(t)=\{i\in A : t-q\text{ illuminates }i\text{ for some }q\in Q\},
+ \qquad W_A(t)=A\setminus I_A(t),
+\]
+dropping the subscript $A$ when clear. Elements of $W(t)$ are called
+\emph{active} at $t$, and elements of $I(t)$ \emph{inactive}. Note that
+$t+i\in U+q$ (that is, $i+(t-q)\in U$) implies $i\in I(t)$, whereas
+$i\in I(t)$ only requires $i+\varepsilon(t-q)\in U$ for some
+$\varepsilon>0$; the stronger condition $t+y-q\in U$ appears precisely
+in the start-slot test below.
+
+For each odd-order connected component $J$ of $H[W(t)]$, let $h(J)\in
+\{5,7,\dots\}\cup\{\infty\}$ denote the odd girth of $J$ (the minimum
+length of an odd cycle in $J$, or $\infty$ if $J$ is bipartite, in which
+case $J$ is ineligible for the slot assignment below). Give
+each inactive label $y\in I(t)$ two \emph{slots}, called \emph{start}
+and \emph{end}:
+\begin{itemize}
+\item the \emph{end} slot of $y$ is eligible for $J$ if $y$ has an
+      $H$-neighbor in $J$;
+\item the \emph{start} slot of $y$ is eligible for $J$ if there exists
+      $q\in Q$ such that $t+y-q\in U$ and $y$ has an $H$-neighbor in $J$
+      compatible with $q$.
+\end{itemize}
+Let $o(t)$ be the number of odd-order connected components of $H[W(t)]$,
+and let $r(t)$ be the maximum number of odd components $J$ of $H[W(t)]$
+to which one can simultaneously assign $h(J)$ distinct eligible slots
+apiece, using each slot at most once (with $r(t)=0$ if no nonempty
+assignment exists). Since illumination and open-set membership are open
+conditions and $A,Q$ are finite, $W(t)$, $o(t)$, and $r(t)$ are
+finite-valued Borel functions of $t\in U$.
+
+\begin{theorem}[Integrated odd-component bound]\label{thm:integrated}
+Let $K\subset\R^d$ be a compact convex body with interior $U$, let
+$Q,C\subset\partial K$ be finite disjoint sets with $G$ triangle-free on
+$C$, let $A\subseteq C$, and let $\mu$ be a Borel probability
+concentrated on $U$. Then
+\begin{equation}\label{eq:integrated}
+ V_\mu(Q\cup A)-V_\mu(Q)
+ \ge \int_U \frac{|W_A(t)|+o(t)-r(t)}{2}\,d\mu(t).
+\end{equation}
+In particular, with $b=|Q|$:
+\begin{enumerate}
+\item $r(t)=0$ identically whenever $b\le 1$;
+\item $r(t)\le\lfloor 4b/5\rfloor$ for all $t\in U$, and $r(t)=0$
+      whenever every odd cycle of $H[A]$ has length at least
+      $2(b+\beta)+1$, where $\beta$ counts (once each) the contacts
+      $q\in Q$ admitting a supported pair $yz$ in $A$ such that one of
+      $y,z$ has an $H$-neighbor in $A\setminus\{y,z\}$ compatible with
+      $q$.
+\end{enumerate}
+\end{theorem}
+
+Taking $Q=\emptyset$ in Theorem~\ref{thm:integrated} yields a
+self-contained proof of the triangle-free envelope comparison (both weak
+and strict).
+
+\begin{corollary}[Triangle-free comparison]\label{cor:trifree}
+If $C\subset\partial K$ is finite and its compatibility graph $G$ is
+triangle-free, then $V_\mu(C)\ge m(C)$ for every Borel probability $\mu$
+concentrated on $U$. Under the strictness hypotheses for $(C,\mu)$, the
+inequality is strict.
+\end{corollary}
+
+The first inequality of Corollary~\ref{cor:trifree} is contained in
+\cite[Theorem 1.6]{D}, which assumes only that no direction illuminates three
+points of $C$, and which gives, for extreme points, a gap that does not depend
+on $\mu$. The proof there averages over random pairings of the points. The
+proof here counts directly for each finite sample, and this count is what
+extends to a set $Q$ of additional points in Theorem~\ref{thm:integrated}.
+
+
+For a single contact $q$, form $H$ with $Q=\{q\}$. Let $E\subseteq C$ be the set
+of vertices of $C$ each left unmatched by at least one maximum matching
+of $G$, let $A\subseteq C\setminus E$ be the set of $G$-neighbors of $E$
+outside $E$, and let $R=C\setminus(E\cup A)$ be the \emph{Gallai--Edmonds
+perfect remainder} of $G$.
+
+Part~(2) of the next theorem refers to three criteria for a connected component
+$J$ of $H[R]$. They are stated in Theorems~\ref{thm:vcover}, \ref{thm:sparse}
+and~\ref{thm:sides} below. We call each of them a \emph{weak criterion}. Each is
+also \emph{strict-capable}, with one exception: the option of
+Theorem~\ref{thm:sparse} that uses only the graph $H[J]$, with both sets $B$
+and $X$ of that theorem empty.
+
+\begin{theorem}[Perfect-remainder and component reduction]\label{thm:decomp}
+Let $Z=C\cup\{q\}\subset\partial K$ with $G$ triangle-free on $C$ and
+$q\notin C$, and let $\mu$ be a Borel probability concentrated on $U$.
+\begin{enumerate}
+\item If $q$ is compatible with a vertex of $E$, or if $m(Z)=m(C)$, or
+      if $H[R]$ has no perfect matching, then $V_\mu(Z)\ge m(Z)$,
+      strictly under the strictness hypotheses for $(Z,\mu)$.
+\item Otherwise $R$ has even order, $H[R]$ has a perfect matching, and
+      each connected component $J$ of $H[R]$ (which is nonempty of even
+      order, with a perfect matching in $H[J]$ and hence no isolated
+      vertices) may be tested independently using $G[J]$, $H[J]$, and
+      the supported pairs within $J$ only:
+      \begin{itemize}
+      \item if every connected component $J$ of $H[R]$ satisfies at
+            least one of the weak criteria of Theorems~\ref{thm:vcover},
+            \ref{thm:sparse}, or~\ref{thm:sides}, then
+            $V_\mu(Z)\ge m(Z)$;
+      \item if every connected component $J$ of $H[R]$ satisfies at
+            least one of the strict-capable criteria of
+            Theorems~\ref{thm:vcover}, \ref{thm:sparse},
+            or~\ref{thm:sides}, then under the strictness
+            hypotheses for $(Z,\mu)$ we have $V_\mu(Z)>m(Z)$.
+      \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+The proof gives slightly more in~(2): under the strictness hypotheses,
+$V_\mu(Z)>m(Z)$ holds as soon as every connected component of $H[R]$
+satisfies one of the weak criteria and at least one component satisfies a
+strict-capable one.
+
+The three criteria apply to a connected
+component $J$ of $H[R]$ in case~(2) of Theorem~\ref{thm:decomp}. Thus
+$J$ is nonempty of even order, $H[J]$ has a perfect matching (and no
+isolated vertices), and $m(R\cup\{q\})=|R|/2+1$ (so no supported pair in
+$J$ extends to a perfect matching of $G[J]$). Let $L_J$ be the graph on
+$J$ formed by $H[J]$ together with all supported pairs of $q$ inside
+$J$; $L_J$ also has a perfect matching. An edge of $L_J$ is
+\emph{allowed} if it belongs to some perfect matching of $L_J$.
+
+We say that $J$ satisfies the \emph{weak component bound} if for every
+finite $F\subset U$, the active outputs
+$A_J(F)=\{t+i : t\in F,\ i\in J\cap W_C(t)\}$ satisfy
+$|A_J(F)|\ge \frac{|J|}{2}|F|$. We say that $J$ satisfies the
+\emph{strict component bound} if, in addition, under the strictness
+hypotheses for $(Z,\mu)$ and the non-domination hypothesis of
+Lemma~\ref{lem:patch} on $C$ (for every $i\in C$ and every $a\in Z\setminus\{i\}$,
+some illuminating direction for $a$ fails to illuminate $i$), there exist a nonempty open patch
+$\Omega\subset U$ and $c_J>0$ such that for every finite $F\subset U$,
+$|A_J(F)\cup E_J(F)|\ge \frac{|J|}{2}|F|+c_J|F\cap \Omega|$, where
+$E_J(F)=\{t+i : t\in F\cap \Omega,\ i\in J\setminus W_C(t),\ t+i\notin
+U+(Z\setminus\{i\})\}$.
+
+\begin{theorem}[Allowed-edge vertex cover]\label{thm:vcover}
+In case~(2) of Theorem~\ref{thm:decomp}, suppose there exists $y\in J$
+such that the set
+\begin{align*}
+ B_0=\{y\}\cup\bigl\{z\in J\setminus\{y\} :{}&
+ \text{$z$ is connected to $y$ by a path of allowed edges of $L_J$}\\
+ &\text{and $L_J-\{y,z\}$ has no perfect matching}\bigr\}
+\end{align*}
+meets every supported pair in $J$. Then $J$ satisfies both the weak and
+strict component bounds (and hence the strict-capable criterion of
+Theorem~\ref{thm:decomp}(2)). In particular, this holds whenever all
+supported pairs in $J$ share a common endpoint (or there are none).
+\end{theorem}
+
+\begin{theorem}[Sparse variable barriers]\label{thm:sparse}
+In case~(2) of Theorem~\ref{thm:decomp}, suppose $B,X\subseteq J$ are
+disjoint subsets (either or both may be empty) such that, with either
+$J_0=L_J$ or $J_0=H[J]$:
+\begin{enumerate}
+\item for every supported pair $D$ in $J$, there exists $X_D\subseteq X$
+      such that $S_D=B\cup D\cup X_D$ satisfies
+      $\odd(J_0-S_D)\ge |S_D|$;
+\item every odd cycle of $H[J]$ avoiding $B$ has at least five edges
+      with neither endpoint in $X$;
+\item every odd cycle of $H[J]$ meeting $B$ keeps at least three edges
+      with neither endpoint in $X$ when one deletes from it, all at once,
+      every edge $uv$ with $u\in B$ and $v\notin B$ such that the other
+      neighbor of $v$ on the cycle also lies outside $B$.
+\end{enumerate}
+Then $J$ satisfies the weak component bound. If moreover $J_0=L_J$ or
+$B\cup X\ne\emptyset$, then $J$ also satisfies the strict component
+bound (the strict-capable criterion of Theorem~\ref{thm:decomp}(2));
+when using the $J_0=H[J]$ option alone with $B=X=\emptyset$, the
+criterion certifies only the weak bound.
+\end{theorem}
+
+When $B=\emptyset$, condition~(2) of Theorem~\ref{thm:sparse} allows
+every odd cycle of length $h$ in $H[J]$ to contain up to $(h-5)/2$
+vertices of $X$, regardless of how many vertices of $X$ are placed in
+each individual $S_D$. When $X=\emptyset$, conditions~(2) and~(3) hold
+automatically because any odd cycle meeting $B$ loses at most two edges
+per contiguous exterior run of length at least two, leaving at least
+three edges (or all at least five edges if every exterior vertex has
+both neighbors in $B$).
+
+The third criterion, Theorem~\ref{thm:sides}, needs more notation and is
+stated in Section~\ref{sec:sides}. It allows partitions of $J$ into any
+number of parts with an arbitrary graph of edges between them, as long as
+each supported pair lies in one part and the parts satisfy a parity
+condition.
+
+\subsection*{The proofs}
+An averaging argument over lattice boxes reduces the lower bounds for
+$V_\mu$ to a count of points: for a finite set $F\subset U$ we count the
+elements of $F+A$ that lie outside $U+Q$ (Lemma~\ref{lem:finite}). At each
+$t\in F$ we draw an arrow $j\to i$ whenever $t+i=s+j$ for another $s\in F$.
+These arrows form directed paths and cycles, and only cycles of odd length can
+make the count too small. We follow each arrow of such a cycle to the last
+sample point in its direction (Lemma~\ref{lem:roles}). There the reversed arrow
+is either a path of its own, whose surplus we transfer back to the cycle, or it
+has an extension, which uses up one of the few labels that are illuminated from
+$Q$ or one of the ends of the other paths. Counting these resources proves
+Theorem~\ref{thm:integrated} in Section~\ref{sec:integrated}, where we also
+prove the Tutte--Berge formula \cite{Tu,Be} and the Gallai--Edmonds
+decomposition \cite{Ga,Ed} that we use. The criteria of
+Theorems~\ref{thm:vcover} and~\ref{thm:sparse} and
+Theorem~\ref{thm:polytopes} are proved in Section~\ref{sec:components}, and the
+third criterion in Section~\ref{sec:sides}. Apart from
+Theorem~\ref{thm:polytopes}, which uses \cite{D} in~(1) and a theorem of Danzer
+and Gr\"unbaum \cite{DG} in~(2), all proofs are self-contained. No computation
+is used.
+
+\subsection*{What remains open}
+For one additional point we do not know whether $V_\mu(Z)\ge m(Z)$ holds when
+some component of $H[R]$ satisfies none of the three criteria. For two or more
+additional points we prove only the bound of Theorem~\ref{thm:integrated}. We
+also do not know whether equality in Theorem~\ref{thm:polytopes}(1) forces a
+parallelotope. The illumination conjecture in general remains open.
+
+
+\section{Finite-sample reduction, midpoint exclusion, and terminal reversal}\label{sec:prelim}
+
+We establish the four foundational lemmas used throughout the paper.
+
+\begin{lemma}[Finite-sample envelope reduction and exposure]\label{lem:finite}
+Let $Q,A\subset\partial K$ be finite disjoint sets, let $\mu$ be a Borel
+probability on $U$, and let $\psi:U\to\R$ be a bounded finite-valued
+Borel function.
+\begin{enumerate}
+\item If every finite set $F\subset U$ satisfies
+      \begin{equation}\label{eq:finite-count}
+       \bigl|(F+A)\setminus(U+Q)\bigr| \ge \sum_{t\in F}\psi(t),
+      \end{equation}
+      then $V_\mu(Q\cup A)-V_\mu(Q)\ge\int_U\psi(t)\,d\mu(t)$.
+\item If $Z\subset\partial K$ is finite, $z\in Z$ satisfies $z\notin\conv(Z\setminus\{z\})$,
+      and $\mu$ has full interior support, then
+      $V_\mu(Z)>V_\mu(Z\setminus\{z\})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $Q\cup A=\emptyset$, then $V_\mu(Q\cup A)-V_\mu(Q)=0$, while
+applying~\eqref{eq:finite-count} to every singleton $F=\{t\}$ ($t\in U$)
+gives $\psi(t)\le 0$, so $\int_U\psi\,d\mu\le 0$. Otherwise fix any
+$z_0\in Q\cup A$ and translate the set $Q\cup A$ by $-z_0$ (which leaves
+$V_\mu(Q\cup A)$, $V_\mu(Q)$, and~\eqref{eq:finite-count} unchanged) so
+that $0\in Q\cup A$. Choose a finite $\mathbb{Q}$-linearly independent
+set $e_1,\dots,e_r\in\R^d$ whose integer span contains $Q\cup A$, and
+choose an integer $M\ge 1$ so that every element of $Q\cup A$ has
+integer coordinates in $[-M,M]^r$ with respect to $e_1,\dots,e_r$. For
+any integer $N>2M$, consider the finite lattice box
+$B_N=\{\sum_{k=1}^r n_k e_k : n_k\in\{0,1,\dots,N-1\}\}$ of size
+$|B_N|=N^r$.
+
+Define the finite Borel measure $\lambda=\sum_{g\in B_N}\mu_{-g}$ (where
+$\mu_{-g}(E)=\mu(E+g)$), extend $\psi$ by $0$ outside $U$, and fix Borel
+Radon--Nikodym densities $w_g=d\mu_{-g}/d\lambda\in[0,1]$ ($g\in B_N$)
+satisfying $w_g(x)=0$ whenever $x+g\notin U$. For every $x\in\R^d$ and
+$\alpha\in(0,1]$, set $F(x,\alpha)=\{x+g : g\in B_N,\ w_g(x)\ge\alpha\}
+\subset U$. For each $v\in B_N+(Q\cup A)$, define
+\begin{align*}
+ G_v(x)&=\max\{w_g(x) : g\in B_N,\ z\in Q\cup A,\ g+z=v\},\\
+ H_v(x)&=\max\{w_g(x) : g\in B_N,\ q\in Q,\ g+q=v\},
+\end{align*}
+with $\max\emptyset=0$. For any $v\in B_N+(Q\cup A)$, we have
+$H_v(x)<\alpha\le G_v(x)$ whenever $x+v\in (F(x,\alpha)+A)\setminus
+(F(x,\alpha)+Q)\supseteq (F(x,\alpha)+A)\setminus(U+Q)$. Applying
+\eqref{eq:finite-count} to $F(x,\alpha)$ and integrating over
+$\alpha\in(0,1]$ via Fubini's theorem yields
+\begin{align*}
+ \sum_{v\in B_N+(Q\cup A)}\bigl(G_v(x)-H_v(x)\bigr)
+ &=\int_0^1\bigl|\{v : H_v(x)<\alpha\le G_v(x)\}\bigr|\,d\alpha \\
+ &\ge \int_0^1\sum_{t\in F(x,\alpha)}\psi(t)\,d\alpha
+ =\sum_{g\in B_N} w_g(x)\,\psi(x+g).
+\end{align*}
+Integrate both sides with respect to $d\lambda(x)$. On the right-hand
+side, $\int w_g(x)\psi(x+g)\,d\lambda(x)=\int\psi(x+g)\,d\mu_{-g}(x)
+=\int_U\psi(t)\,d\mu(t)$, giving $|B_N|\int_U\psi\,d\mu$. On the
+left-hand side, for each $v\in B_N+(Q\cup A)$, pushing $G_v(x)\,d\lambda(x)$
+forward under $x\mapsto x+v$ gives the upper envelope of
+$\{\mu_z : z\in Q\cup A,\ v-z\in B_N\}$, whose total mass is at most
+$V_\mu(Q\cup A)$. Since $B_N+(Q\cup A)$ has at most $(N+2M)^r$ points,
+\[
+ \int\sum_{v\in B_N+(Q\cup A)} G_v(x)\,d\lambda(x)
+ \le (N+2M)^r V_\mu(Q\cup A).
+\]
+Similarly, if $Q\ne\emptyset$, for each $v\in\bigcap_{q\in Q}(B_N+q)$
+(there are at least $(N-2M)^r$ such $v$), every $q\in Q$ satisfies
+$v-q\in B_N$, so pushing $H_v(x)\,d\lambda(x)$ forward under
+$x\mapsto x+v$ gives the full upper envelope of $\{\mu_q : q\in Q\}$, of
+mass $V_\mu(Q)$. Hence
+\[
+ \int\sum_{v\in B_N+(Q\cup A)} H_v(x)\,d\lambda(x)
+ \ge (N-2M)^r V_\mu(Q),
+\]
+which also holds as $0=0$ when $Q=\emptyset$. Dividing by $|B_N|=N^r$
+gives
+\[
+ \Bigl(1+\frac{2M}{N}\Bigr)^r V_\mu(Q\cup A)
+ -\Bigl(1-\frac{2M}{N}\Bigr)^r V_\mu(Q)
+ \ge \int_U\psi(t)\,d\mu(t),
+\]
+and letting $N\to\infty$ proves~(1).
+
+(2) If $Z=\{z\}$ is a singleton, then $V_\mu(Z)=1>0=V_\mu(\emptyset)$
+immediately. Otherwise separate $z$ strictly from the compact convex set
+$\conv(Z\setminus\{z\})$ by a linear functional $\ell:\R^d\to\R$ with
+$\ell(z)>\max_{w\in Z\setminus\{z\}}\ell(w)=:\alpha$. Setting
+$S=\sup_{u\in U}\ell(u)$ and $\delta=\ell(z)-\alpha>0$, the nonempty
+open subset $\Omega=\{t\in U : \ell(t)>S-\delta\}$ satisfies
+$\ell(t+z)>S+\alpha\ge\sup_{u\in U,\,w\in Z\setminus\{z\}}\ell(u+w)$ for
+all $t\in \Omega$. Thus $(\Omega+z)\cap(U+(Z\setminus\{z\}))=\emptyset$, whence
+$V_\mu(Z)\ge V_\mu(Z\setminus\{z\})+\mu(\Omega)>V_\mu(Z\setminus\{z\})$.
+\end{proof}
+
+\begin{lemma}[Midpoint blocking and directed shift graph]\label{lem:midpoint}
+Let $Q,A\subset\partial K$ be finite disjoint sets with $G[A]$
+triangle-free, and let $H\subseteq G[A]$ keep edges $ij$ with
+$i+j-q\notin K$ for all $q\in Q$.
+\begin{enumerate}
+\item Every blocker $q\in Q$ of $ij\in E(G[A])$ is compatible with both
+      $i$ and $j$.
+\item If $t,s\in U$, $i,j\in A$ are distinct, $j\in W_A(s)$, and
+      $t+i=s+j$, then $ij\in E(H)$.
+\item If moreover $i\in W_A(t)$, then $i,j\in W_A(t)\cap W_A(s)$ and
+      $t+i\notin U+Q$. For any finite $F\subset U$, each output
+      $x\in\{t+i : t\in F,\ i\in W_A(t)\}$ has at most two
+      representations $(t,i)$ with $t\in F$, $i\in W_A(t)$. Drawing the
+      arrow $j\to i$ at $t$ (and $i\to j$ at $s$) for each collision
+      $t+i=s+j$ produces a directed subgraph $D_F(t)$ of $H[W_A(t)]$ in
+      which every vertex has indegree at most $1$ and outdegree at most
+      $1$; hence its connected components are directed paths (including
+      isolated vertices) and directed cycles (including reciprocal
+      $2$-cycles $i\leftrightarrow j$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $q$ were antipodal to $i$, a normalized affine functional $f$ on
+$K$ with $f(i)=1$ and $f(q)=0$ would satisfy $f(j)>0$ by compatibility
+of $i$ and $j$, giving $f(i+j-q)=1+f(j)>1$, contradicting $i+j-q\in K$.
+Symmetrically $q$ is compatible with $j$.
+
+(2) Suppose $q\in Q$ satisfies $i+j-q\in K$. Since $t\in U$ and
+$i+j-q\in K$, convexity gives
+\[
+ j+\frac{1}{2}(s-q)=\frac{t+i+j-q}{2}\in U,
+\]
+so $s-q$ illuminates $j$, contradicting $j\in W_A(s)$. Thus $ij\in E(H)$.
+
+(3) If $i\in W_A(t)$ and $t+i=u+q$ with $u\in U$, $q\in Q$, then
+$i+(t-q)=u\in U$, contradicting $i\in W_A(t)$; hence $t+i\notin U+Q$.
+If $t+i=s+j$ with $i\in W_A(t)$, $j\in W_A(s)$, $i\ne j$, suppose $t-q$
+illuminates $j$, so $j+\varepsilon(t-q)\in U$ for some $\varepsilon\in(0,1)$.
+Then
+\[
+ j+\frac{\varepsilon}{1+\varepsilon}(s-q)
+ =\frac{1}{1+\varepsilon}\bigl(j+\varepsilon(t-q)\bigr)
+ +\frac{\varepsilon}{1+\varepsilon}i\in U,
+\]
+contradicting $j\in W_A(s)$. Thus $j\in W_A(t)$ and symmetrically
+$i\in W_A(s)$.
+
+Three representations $t+i=s+j=r+k$ with distinct $i,j,k$ would mean
+$(U+i)\cap(U+j)\cap(U+k)\ne\emptyset$, forming a triangle in $G[A]$,
+impossible. At a fixed $t\in F$, two incoming arrows $j\to i$ and
+$k\to i$ would give $t+i=s+j=r+k$, forming a triangle; two outgoing
+arrows $j\to i$ and $j\to k$ would give $t+i-j\in U$ and $t+k-j\in U$,
+so $t-j$ illuminates $i,j,k$ simultaneously, again forming a triangle.
+\end{proof}
+
+Next we formalize terminal reversal, role suppression, and the extra
+output of an inactive start role. Fix a finite set $F\subset U$ and a
+subset $A\subseteq C$. At each $t\in F$, let $D_F(t)$ be the directed
+graph on $W_A(t)$ from Lemma~\ref{lem:midpoint}(3).
+
+For an arrow $a\to b$ in $D_F(t)$ having both a preceding arrow
+$x\to a$ ($x\ne b$) and a following arrow $b\to z$ ($z\ne a$) in
+$D_F(t)$, we have $s_1=t+(b-a)\in F$ with $b\to a$ present in
+$D_F(s_1)$. Define the \emph{terminal reversal} of $(t,a\to b)$ as
+follows: while $a\to b$ is also present at $s_k$, set
+$s_{k+1}=s_k+(b-a)\in F$, where $b\to a$ occurs again. Since $b\ne a$
+and $F$ is finite, this terminates at $s=s_l=t+l(b-a)\in F$ ($l\ge 1$),
+where $b\to a$ is present in $D_F(s)$ and $a\to b$ is absent from
+$D_F(s)$. Note that $t-(b-a)\notin F$: otherwise $t+a-b\in U$ and
+$t+z-b\in U$ would mean $t-b$ illuminates $a,b,z$ simultaneously,
+contradicting triangle-freeness of $G[A]$. Consequently two distinct
+starts $t,t'$ with the same oriented edge $a\to b$ (each with a
+successor $z\ne a$ of $b$) cannot reach the same terminal input $s$,
+since the earlier start would pass through $t'-(b-a)$.
+
+At each $t\in F$, assign every directed path in $D_F(t)$ a \emph{start
+role} at its initial vertex and an \emph{end role} at its terminal
+vertex (distinct even on a $1$-vertex path), and assign every inactive
+label $y\in I_A(t)$ both a start role and an end role.
+
+\begin{lemma}[Terminal reversal, role suppression, and extra outputs]\label{lem:roles}
+Let $\mathcal{S}$ be any collection of arrows $(t,a\to b)$ ($t\in F$,
+$a\to b$ in $D_F(t)$) such that every $(t,a\to b)\in\mathcal{S}$ has both
+a preceding arrow $x\to a$ ($x\ne b$) and a following arrow $b\to z$
+($z\ne a$) in $D_F(t)$. For each $(t,a\to b)\in\mathcal{S}$ with
+terminal reversal $b\to a$ at $s=t+l(b-a)$ ($l\ge 1$):
+\begin{enumerate}
+\item \textbf{Charges and extensions.} Either $b\to a$ is an entire
+      $2$-vertex path component of $D_F(s)$ (in which case $(t,a\to b)$
+      \emph{charges} the $2$-vertex path $b\to a$ at $s$, and each
+      $2$-vertex path is charged by at most one arrow in $\mathcal{S}$),
+      or $b\to a$ has at least one extension in $D_F(s)$ (an incoming
+      arrow $y\to b$ or an outgoing arrow $a\to y$, with
+      $y\in W_A(s)\setminus\{a,b\}$). Choose one such extension per
+      uncharging arrow in $\mathcal{S}$:
+      \begin{itemize}
+      \item an incoming extension $y\to b$ at $s$ implies $yb\in E(H)$,
+            $t-y$ illuminates $b$, and $y$ has an end role at $t$ (no
+            arrow leaves $y$ in $D_F(t)$); we say this extension
+            \emph{uses} the end role at $y$;
+      \item an outgoing extension $a\to y$ at $s$ implies $ay\in E(H)$,
+            $f(t)+f(y)>1$ for every normalized affine functional $f$ on
+            $K$ with $f(a)=1$, and $y$ has a start role at $t$ (no arrow
+            enters $y$ in $D_F(t)$); we say this extension \emph{uses}
+            the start role at $y$.
+      \end{itemize}
+\item \textbf{Two-flank suppression.} Every charged $2$-vertex path
+      $b\to a$ at $s$, originating from $x\to a\to b\to z$ at
+      $t=s+l(a-b)$, \emph{suppresses} two roles at $s$:
+      \begin{itemize}
+      \item the end role at $x$ (with $xa\in E(H)$, $s-x$ illuminating
+            $a$, and no arrow leaving $x$ in $D_F(s)$);
+      \item the start role at $z$ (with $bz\in E(H)$, $f(s)+f(z)>1$ for
+            every normalized affine functional $f$ on $K$ with $f(b)=1$,
+            and no arrow entering $z$ in $D_F(s)$).
+      \end{itemize}
+\item \textbf{Joint distinctness and partial bijection.} At every fixed
+      $u\in F$, all roles used by chosen extensions of arrows in
+      $\mathcal{S}$ at $u$ and all roles suppressed by charges arriving
+      at $u$ are pairwise distinct. Mapping, for each charged pair
+      $b\to a$ arriving at $u$ from $x\to a\to b\to z$,
+      \[
+       \operatorname{end}(x)\longmapsto\operatorname{start}(b),\qquad
+       \operatorname{start}(z)\longmapsto\operatorname{end}(a)
+      \]
+      defines a bijection $\phi_u$ from the suppressed roles at $u$ onto
+      the roles of the charged $2$-vertex paths at $u$. Each step
+      follows an $H$-edge to one vertex of a charged pair and crosses
+      the pair to its other vertex. Consequently, following $\phi_u$
+      from the roles of uncharged paths and inactive labels partitions
+      all unsuppressed roles at $u$ into distinct chains; in particular,
+      at $u$ there are exactly $|I_A(u)|+g(u)$ unsuppressed start roles
+      and $|I_A(u)|+g(u)$ unsuppressed end roles, where $g(u)$ is the
+      number of uncharged paths in $D_F(u)$.
+\item \textbf{Extra output for inactive start roles.} If a start role at
+      an inactive label $y\in I_A(u)$ is used (targeting $p\in W_A(u)$)
+      or suppressed (targeting $p\in W_A(u)$ on a charged pair), then
+      $yp\in E(H)$ and $u+y\notin U+(A\setminus\{y\})$. Moreover, if
+      $u+y\in U+Q$, then $u+y-q\in U$ for some $q\in Q$ compatible with
+      $p$. Thus whenever no such $q$ exists, $u+y$ is an unused output
+      outside $U+Q$ distinct from all active outputs and from all other
+      outputs of $F+A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Uniqueness of the charging arrow for a $2$-vertex path $b\to a$ at
+$s$ was shown above. Suppose $y\to b$ occurs in $D_F(s)$ ($y\ne a$).
+Then $yb\in E(H)$ by Lemma~\ref{lem:midpoint}(2) and $s+b-y\in U$, so
+$s-y$ illuminates $b$. Since $t-y=(s-y)+l(a-b)$ and $a\in K$, taking
+$0<\varepsilon<1$ small enough that $b+\varepsilon(s-y)\in U$ gives
+\[
+ b+\frac{\varepsilon}{1+\varepsilon l}(t-y)
+ =\frac{1}{1+\varepsilon l}\bigl(b+\varepsilon(s-y)\bigr)
+ +\frac{\varepsilon l}{1+\varepsilon l}a\in U,
+\]
+so $t-y$ illuminates $b$. No arrow $y\to w$ can exist in $D_F(t)$: if
+$w\ne b$, then $t-y$ would illuminate $y,b,w$ (triangle in $G[A]$); if
+$w=b$, then $y=a$ since $a\to b$ is already in $D_F(t)$, contradiction.
+Thus $y$ has an end role at $t$.
+
+Now suppose $a\to y$ occurs in $D_F(s)$ ($y\ne b$). Then $ay\in E(H)$
+and $s+y-a\in U$. For any normalized affine functional $f$ on $K$ with
+$f(a)=1$, we have $f(s+y-a)>0$, hence
+\begin{equation}\label{eq:start-ineq}
+ f(t)+f(y)=f(s)-l\bigl(f(b)-f(a)\bigr)+f(y)
+ =f(s+y-a)+l\bigl(1-f(b)\bigr)+1>1,
+\end{equation}
+because $f(b)\le 1$ and $l\ge 1$. No arrow $w\to y$ can exist in
+$D_F(t)$: if $w=a$, then $y=b$ (contradiction); if $w\ne a$, then $w$
+and $a$ are distinct $G$-neighbors of $y$, hence antipodal, so choosing
+$f$ with $f(a)=1$ and $f(w)=0$ gives $f(t+y-w)=f(t)+f(y)>1$,
+contradicting $t+y-w\in U$. Thus $y$ has a start role at $t$.
+
+(2) Let $b\to a$ at $s$ be charged by $x\to a\to b\to z$ at
+$t=s+l(a-b)$. Since $t+a-x\in U$, $t-x$ illuminates $a$, and
+$s-x=(t-x)+l(b-a)$ illuminates $a$ by the same convex-combination
+argument. No arrow $x\to w$ occurs in $D_F(s)$: $w\ne a$ gives a
+triangle $xaw$, and $w=a$ gives $x=b$ (contradiction). Thus $x$ has an
+end role at $s$. Likewise $t+z-b\in U$ gives, for every normalized $f$
+with $f(b)=1$,
+\[
+ f(s)+f(z)=f(t+z-b)+l\bigl(1-f(a)\bigr)+1>1,
+\]
+excluding any incoming arrow $w\to z$ in $D_F(s)$ (since $w=b$ gives
+$z=a$, and $w\ne b$ gives antipodal $w,b$). Thus $z$ has a start role at
+$s$.
+
+(3) Fix $u\in F$. Every use or suppression of an end role at $y$
+specifies a target $p\in W_A(u)\setminus\{y\}$ such that $u-y$
+illuminates $p$; by triangle-freeness of $G[A]$, $p$ is unique. Every
+use or suppression of a start role at $y$ specifies a target
+$p\in W_A(u)\setminus\{y\}$ such that $f(u)+f(y)>1$ for all normalized
+$f$ with $f(p)=1$; two distinct $G$-neighbors $p,p'$ of $y$ would be
+antipodal, so choosing $f$ with $f(p)=1$, $f(p')=0$ and summing
+$f(u)+f(y)>1$ with $(1-f(u))+(1-f(y))>1$ gives $2>2$, impossible. Thus
+$p$ is unique.
+
+For a suppression at $u$, the target $p$ lies on a charged $2$-vertex
+path (and since charged pairs are vertex-disjoint and each has a single
+arrow, $p$ and the role type determine the charged pair uniquely). For a
+chosen extension at $u$, $p$ lies on an arrow $a\to b\in\mathcal{S}$ at
+$u$ (which has both a preceding and a following arrow, hence is not a
+$2$-vertex path): an end role targets the head $b$, a start role targets
+the tail $a$, each arrow in $D_F(u)$ has at most one chosen extension,
+and every vertex in $D_F(u)$ has indegree and outdegree at most $1$.
+Therefore no role can be used twice, suppressed twice, or both used and
+suppressed. Since $F$ and $A$ are finite, every orbit of the partial
+bijection $\phi_u$ is either a closed cycle of charged-pair roles or a
+finite chain from an uncharged-path role or inactive role to an
+unsuppressed role. Each charged pair supplies one start role and one
+end role and suppresses one start role and one end role, so the numbers
+of unsuppressed start roles and unsuppressed end roles are each equal to
+$|I_A(u)|+g(u)$.
+
+(4) Suppose a start role at $y\in I_A(u)$ is used or suppressed with
+target $p\in W_A(u)$. Then $yp\in E(H)$, $p$ has an outgoing arrow
+$p\to v$ in $D_F(u)$ ($v\ne y$: either the arrow $a\to b$ itself for an
+extension, or the charged pair $b\to a$ for a suppression), and
+$f(u)+f(y)>1$ for every normalized affine $f$ with $f(p)=1$. We cannot
+have $u+y-p\in U$ because $u-p$ already illuminates $p$ and $v\ne y$,
+which would form a triangle $pyv$. For any $z\in(A\cup Q)\setminus\{y,p\}$
+incompatible with $p$, taking normalized $f$ with $f(p)=1$ and $f(z)=0$
+yields $f(u+y-z)=f(u)+f(y)>1$, so $u+y-z\notin U$. Every
+$z\in A\setminus\{y,p\}$ compatible with $y$ is incompatible with $p$
+(triangle-freeness of $G[A]$), while if $z$ is incompatible with $y$
+then $(U+y)\cap(U+z)=\emptyset$ already gives $u+y\notin U+z$. Hence
+$u+y\notin U+(A\setminus\{y\})$, and if $u+y\in U+q$ for some $q\in Q$
+then $q$ must be compatible with $p$. Finally, if $u+y\notin U+Q$, then
+$u+y$ cannot coincide with $u'+y$ ($u'\ne u$) or with $u'+z$
+($z\in A\setminus\{y\}$), so it is a fresh unused output outside $U+Q$.
+\end{proof}
+
+Finally, we record the supporting-slack and exclusive-patch lemma used
+in our strictness proofs.
+
+\begin{lemma}[Supporting slacks and exclusive patches]\label{lem:patch}
+Let $Z=C\cup Q\subset\partial K$ be finite in convex position with
+$G[C]$ triangle-free, and suppose that for every $i\in C$ and every
+$a\in Z\setminus\{i\}$, some illuminating direction for $a$ fails to
+illuminate $i$.
+\begin{enumerate}
+\item For every $i\in C$ and $a\in Z\setminus\{i\}$ there exists a
+      \emph{supporting slack} at $i$ positive at $a$: an affine
+      functional $g:\R^d\to\R$ with $g\ge 0$ on $K$, $g(i)=0$, and
+      $g(a)>0$. Moreover $2i-a\notin K$.
+\item For any edge $ij\in E(H)$, every sufficiently small $\varepsilon>0$
+      and every sufficiently small nonempty open patch $\Omega\subset U$ near
+      $(1-\varepsilon)i+\varepsilon j$ satisfy, for all $t\in \Omega$:
+      \begin{enumerate}
+      \item $t+i\notin U+(Z\setminus\{i\})$ and
+            $t+j\notin U+(Z\setminus\{j\})$ (both outputs are
+            \emph{exclusive});
+      \item for every finite $F\subset U$ and $t\in F\cap \Omega$, in
+            Lemma~\ref{lem:roles} the start role at $i$ cannot belong to
+            a charged $2$-vertex path, cannot extend any arrow whose
+            predecessor differs from $i$ (in particular, any cycle
+            arrow), and cannot be suppressed by any directed cycle; and
+            the start role at $j$ cannot be used or suppressed for any
+            target other than $i$. Moreover, a charged $2$-vertex path
+            $j\to a$ at $t$ cannot originate from a directed cycle that
+            contains $a\to j\to i$ (the \emph{two-predecessor
+            exclusion}).
+      \end{enumerate}
+\item If moreover $\deg_H(j)\le 2$, then after shrinking $\Omega$ near $i$,
+      $j$ cannot start any charged $2$-vertex path originating from a
+      directed cycle at any $t\in F\cap \Omega$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $\mathcal{C}_i=\{v\in\R^d : i+\varepsilon v\in U\text{ for some }
+\varepsilon>0\}$ be the open illuminating cone at $i$. By convex
+separation, $v\in\mathcal{C}_i$ if and only if $g(i+v)>0$ for every
+nonconstant affine $g\ge 0$ on $K$ with $g(i)=0$. If every such $g$
+satisfied $g(a)=0$, then $\mathcal{C}_a\subseteq\mathcal{C}_i$,
+contradicting the existence of a light of $a$ missing $i$. If
+$2i-a\in K$, then $0\le g(2i-a)=-g(a)$, contradicting $g(a)>0$.
+
+(2) Since $ij\in E(H)$, we have $i+j-a\notin K$ for every
+$a\in Z\setminus\{i,j\}$ (for $a\in Q$ by definition of $H$, and for
+$a\in C\setminus\{i,j\}$ by Lemma~\ref{lem:midpoint}(1) and
+triangle-freeness of $G[C]$). By~(1), $2i-a\notin K$ for all
+$a\in Z\setminus\{i\}$, and there is a supporting slack $g$ at $j$ with
+$g(i)>0$. At $t_\varepsilon=(1-\varepsilon)i+\varepsilon j\in K$ for
+small $\varepsilon>0$:
+$t_\varepsilon+i-a=(2i-a)+\varepsilon(j-i)\notin K$ ($a\in Z\setminus\{i\}$),
+$t_\varepsilon+j-a=(i+j-a)+\varepsilon(j-i)\notin K$ ($a\in Z\setminus\{i,j\}$),
+and $g(t_\varepsilon+j-i)=-\varepsilon g(i)<0$. Since $K$ is compact
+and $Z$ is finite, perturbing $t_\varepsilon$ into $U$ gives a nonempty
+open patch $\Omega\subset U$ arbitrarily close to $i$ on which~(a) holds.
+
+For~(b), shrink $\Omega$ near $i$ so that the finitely many strict
+inequalities below hold uniformly for all $t\in \Omega$ and all integers
+$l\ge 1$:
+\begin{itemize}
+\item \emph{$i$ cannot start a charged pair $i\to a$:} its origin
+      $s=t+l(a-i)$ has a predecessor $c\to a\to i$ ($c\ne i$) with
+      $s+a-c\in U$. Let $g_a$ be a supporting slack at $a$ with
+      $g_a(c)>0$; then at $t=i$,
+      $g_a(i+l(a-i)+a-c)=(1-l)\,g_a(i)-g_a(c)\le -g_a(c)<0$ for all $l\ge 1$,
+      contradicting $s+a-c\in U$ for $t$ near $i$.
+\item \emph{$i$ cannot extend an arrow $a\to b$ with predecessor
+      $c\to a$, $c\ne i$:} since $c\to a$ occurs at $t$, we have
+      $t+a-c\in U$; yet $i$ and $c$ are distinct $G$-neighbors of $a$,
+      so $i+a-c\notin K$ by Lemma~\ref{lem:midpoint}(1), contradicting
+      $t+a-c\in U$ for $t$ near $i$.
+\item \emph{$i$ cannot be suppressed by a directed cycle:} suppose a
+      charged pair $a\to c$ arriving at $t$ from a directed cycle
+      containing $d\to e\to c\to a\to i$ at $s=t+l(c-a)$ ($l\ge 1$)
+      suppresses $\operatorname{start}(i)$ (where $d=i$ on a $4$-cycle).
+      Since $d$ and $c$ are distinct $G$-neighbors of $e$, they are
+      antipodal; take a normalized affine $f$ on $K$ with $f(d)=1$ and
+      $f(c)=0$. Then $s+e-d\in U$ gives $f(s)+f(e)>1$ and $s+c-e\in U$
+      gives $f(s)>f(e)$, so $f(s)>1/2$. Also $s+i-a\in U$ gives
+      $f(s)+f(i)-f(a)<1$, whence the fixed constant $f(i)-f(a)$
+      satisfies $f(i)-f(a)<1-f(s)<1/2$. Shrinking $\Omega$ near $i$ enforces
+      $f(t)-f(a)<1/2$ for all $t\in \Omega$ and every tuple $(d,e,c,a)$ with
+      $f(i)-f(a)<1/2$. Yet $f(s)=f(t)-lf(a)\le f(t)-f(a)<1/2$,
+      contradicting $f(s)>1/2$.
+\item \emph{Start role at $j$ for target $a\ne i$:} since $a$ and $i$
+      are distinct $G$-neighbors of $j$, they are antipodal; take
+      normalized $f$ with $f(a)=1$ and $f(i)=0$. Compatibility of $i$
+      and $j$ gives $f(j)<1$, so shrinking $\Omega$ near $i$ enforces
+      $f(t)+f(j)<1$, contradicting $f(t)+f(j)>1$ from
+      Lemma~\ref{lem:roles}.
+\item \emph{Two-predecessor exclusion:} suppose a charged pair $j\to a$ at
+      $t\in F\cap\Omega$ originates, at $s=t+l(a-j)$ with $l\ge 1$, from a
+      directed cycle containing $d\to e\to a\to j\to i$ (where $d=i$ on a
+      $4$-cycle). Taking normalized $f$ with $f(d)=1$ and $f(a)=0$ gives
+      $f(s)>1/2$ from $d\to e\to a$ and $f(i)-f(j)<1-f(s)<1/2$ from
+      $j\to i$, while $f(s)=f(t)-lf(j)\le f(t)-f(j)<1/2$ for $t$ near $i$,
+      contradiction.
+\end{itemize}
+
+(3) If $\deg_H(j)=1$, $j$ lies on no cycle of $H$. If $\deg_H(j)=2$ and
+$j\to a$ is a charged pair at $t\in F\cap \Omega$ originating from a directed
+cycle, then $a\ne i$ (as $t+i$ is exclusive), so the
+only other $H$-neighbor of $j$ is $i$ and the cycle
+contains $a\to j\to i$, which the two-predecessor exclusion in~(2) forbids.
+\end{proof}
+
+\section{The integrated odd-component bound and Gallai--Edmonds reduction}\label{sec:integrated}
+
+We now prove Theorem~\ref{thm:integrated}, Corollary~\ref{cor:trifree},
+and the first part of Theorem~\ref{thm:decomp}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:integrated}]
+Fix a finite set $F\subset U$. At each $t\in F$, count the active
+outputs $t+i$ ($i\in W_A(t)$), which lie outside $U+Q$ by
+Lemma~\ref{lem:midpoint}(3), and split each repeated output equally
+between its two representations. In $D_F(t)$, every vertex of $W_A(t)$
+contributes $1/2$ (an active vertex of indegree $1$ receives $1/2$, and
+an active vertex of indegree $0$ receives $1=1/2+1/2$), so each directed
+path contributes an additional $1/2$ beyond $|V(P)|/2$.
+
+Let $\mathcal{S}$ be the set of all arrows on all directed odd cycles
+across $t\in F$, and apply Lemma~\ref{lem:roles}. Each arrow in
+$\mathcal{S}$ that charges a $2$-vertex path transfers that path's extra
+$1/2$ unit back to the originating odd cycle (each charged pair is used
+at most once). At a fixed $t\in F$, allocate gains to the connected
+components of $H[W_A(t)]$ as follows:
+\begin{itemize}
+\item give each component the extra $1/2$ unit of every uncharged
+      directed path it contains;
+\item give each component all $1/2$ units transferred to its directed
+      odd cycles from charged $2$-vertex paths;
+\item whenever a start role at an inactive label $y\in I_A(t)$ is used
+      or suppressed with target $p\in W_A(t)$ and $t+y\notin U+Q$, give
+      the additional unused output $t+y$ (worth $1$ unit, hence at least
+      $1/2$) of Lemma~\ref{lem:roles}(4) to the component of $H[W_A(t)]$
+      containing $p$.
+\end{itemize}
+By Lemma~\ref{lem:roles}(3)--(4), these additional outputs are mutually
+distinct across all $t\in F$ and $y\in I_A(t)$ and disjoint from all
+active outputs and from $U+Q$.
+
+Call an odd-order connected component $J$ of $H[W_A(t)]$ \emph{unpaid}
+if it receives zero gain from all three sources. Since $J$ has odd order
+and contains no uncharged path, every directed path in $J$ is a charged
+$2$-vertex path (even order), so $J$ must contain a directed odd cycle
+$O_J$ of length $|O_J|\ge h(J)$. Because $J$ receives no transferred
+$1/2$ units, every arrow of $O_J$ uses a chosen extension at $t$. Follow
+the partial bijection $\phi_t$ backwards from each of these $|O_J|$
+distinct extension roles to its initial role. Every step of $\phi_t$ from
+an active vertex follows an $H$-edge inside $W_A(t)$ and therefore stays
+within the same connected component of $H[W_A(t)]$. Since $J$ contains
+no uncharged path, no chain can begin at an uncharged path inside $J$ or
+enter $J$ from another component of $H[W_A(t)]$. Thus all $|O_J|$
+chains begin at distinct inactive slots in $I_A(t)$ whose first $H$-edge
+enters $J$ (either via $\phi_t$ or directly as an extension edge). If
+such an initial slot is an end slot at $y\in I_A(t)$, then $y$ has an
+$H$-neighbor in $J$, so the end slot is eligible for $J$. If it is a
+start slot at $y\in I_A(t)$, targeting $p\in J$, then since $J$ received
+no additional output, we must have $t+y\in U+Q$, so Lemma~\ref{lem:roles}(4)
+yields $q\in Q$ with $t+y-q\in U$ and $p$ compatible with $q$; thus the
+start slot is eligible for $J$.
+
+Doing this simultaneously across all unpaid odd components $J$ assigns
+at least $h(J)$ distinct eligible slots to each unpaid $J$, using no
+slot twice. Hence at most $r(t)$ odd components are unpaid, and the
+remaining at least $o(t)-r(t)$ odd components each receive at least
+$1/2$ unit. Summing over $t\in F$ yields
+\[
+ \bigl|(F+A)\setminus(U+Q)\bigr|
+ \ge \sum_{t\in F}\frac{|W_A(t)|+o(t)-r(t)}{2},
+\]
+and Lemma~\ref{lem:finite}(1) proves~\eqref{eq:integrated}.
+
+For~(1) and~(2), each $q\in Q$ has $t-q$ illuminating at most two labels
+of $A$ (since $G[A]$ is triangle-free and $t-q$ lights $q$), so
+$|I_A(t)|\le 2b$ and there are at most $4b$ slots total. Since $G[A]$ is
+triangle-free, every odd cycle of $J$ has length at least $h(J)\ge 5$. When $b\le 1$,
+there are at most $4<5$ slots, so $r(t)=0$. In general
+$5r(t)\le 4b$, giving $r(t)\le\lfloor 4b/5\rfloor$. For the improved
+girth threshold, fix any $t\in U$ and any feasible slot assignment
+achieving $r(t)$ odd components $J$ of $H[W_A(t)]$. Assign each inactive
+label $y\in I_A(t)$ whose start slot is used in this assignment to a
+witnessing $q\in Q$ with $t+y-q\in U$ and $y$ having an $H$-neighbor in
+its assigned component $J$ compatible with $q$; assign every other
+$y\in I_A(t)$ to any $q\in Q$ with $t-q$ illuminating $y$. Each $q\in Q$
+receives at most two labels. If $q$ receives at most one label, it
+accounts for at most two slots. If $q$ receives two labels $y,z$, then
+$t-q$ illuminates $\{y,z,q\}$, so $yz$ is a supported pair; if a start
+slot on $y$ or $z$ is used, its $H$-neighbor in $J\subseteq W_A(t)$ lies
+in $A\setminus\{y,z\}$ and is compatible with $q$, so $q$ is counted by
+$\beta$. Thus each $q$ not counted by $\beta$ accounts for at most two
+used slots, and each $q$ counted by $\beta$ accounts for at most four,
+giving at most $2(b+\beta)$ used slots in total. Hence $r(t)=0$ whenever
+$h(J)\ge 2(b+\beta)+1$ for all odd components $J$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:trifree}]
+Apply Theorem~\ref{thm:integrated} with $Q=\emptyset$ and $A=C$, so
+$H=G$, $W(t)=C$, and $r(t)=0$. For any subset $S\subseteq C$, applying
+Theorem~\ref{thm:integrated} with $Q=\emptyset$ and $A=C\setminus S$
+gives $V_\mu(C)\ge V_\mu(C\setminus S)\ge (|C|-|S|+\odd(G-S))/2$. By
+the Tutte--Berge formula (proved self-containedly in the proof of
+Theorem~\ref{thm:decomp} below), the maximum matching size $\nu(G)$
+satisfies $|C|-2\nu(G)=\max_{S\subseteq C}(\odd(G-S)-|S|)$. Since $G$ is
+triangle-free, $m(C)=|C|-\nu(G)$, so maximizing over $S$ gives
+\[
+ V_\mu(C)\ge \max_{S\subseteq C}\frac{|C|-|S|+\odd(G-S)}{2}
+ =|C|-\nu(G)=m(C).
+\]
+
+For strictness under the strictness hypotheses, decompose $G$ into
+$(E,A,R)$ as in the Gallai--Edmonds proof of Theorem~\ref{thm:decomp}
+below. If $A\ne\emptyset$, choosing $a\in A$ gives
+$V_\mu(C)>V_\mu(C\setminus A)=V_\mu(R)+\sum_k V_\mu(E_k)\ge m(R)+\sum_k
+m(E_k)\ge m(C)$ by Lemma~\ref{lem:finite}(2) and disjointness of
+translates across $R$ and the components $E_k$ of $G[E]$. If
+$A=\emptyset$, every compatible pair lies in either $R$ or some odd
+factor-critical component $E_k$ of order at least $5$, and it suffices
+to prove strictness on a single component $M\in\{R,E_k\}$ containing an
+edge $ij\in E(G)$. Assume equality $V_\mu(M)=m(M)$. By the weak bound
+and Lemma~\ref{lem:finite}(2), deleting any vertex of $M$ lowers $m$ by
+$1$ (if $m(M\setminus\{v\})=m(M)$, exposure of $v$ already gives
+strictness). In particular, no label $a\in M$ can force another label
+$v\in M$: if every light of $a$ lit $v$, then $m(M\setminus\{v\})=m(M)$.
+Thus Lemma~\ref{lem:patch} gives an open patch $\Omega\subset U$ near $i$ on
+which $t+i$ and $t+j$ are exclusive and $i$ cannot start a charged pair.
+
+Let $\delta\in\{0,1\}$ be the parity of $|M|$, so
+$m(M)=(|M|+\delta)/2$. For any finite $F\subset U$, using $\mathcal{S}$
+as all directed odd-cycle arrows in $D_F(t)$, the payment in half-units
+above $m(M)$ at $t\in F$ is $\Delta(t)=g(t)+T(t)-\delta$, where $g(t)$ counts
+uncharged paths and $T(t)$ counts transfers sent at $t$. Notice that
+$\Delta(t)\ge 0$ always (if $\delta=1$ and $g(t)=0$, parity forces a directed
+odd cycle and zero unsuppressed roles force $T(t)\ge 5$). Moreover,
+whenever $T(s)\ge 1$, we have $\Delta(s)\ge 1$: if $g(s)\ge 1$ then
+$\Delta(s)=g(s)+T(s)-\delta\ge 1$, while if $g(s)=0$ then zero unsuppressed
+roles force $T(s)\ge 5$ and $\Delta(s)\ge 4$. On $t\in F\cap \Omega$, $i$ starts
+an uncharged path ($g(t)\ge 1$). If $j$ starts a charged pair, its
+origin $s$ has $\Delta(s)\ge 1$, and each origin sends at most $|M|$ charges;
+if $j$ also starts an uncharged path, then $g(t)\ge 2$ and
+$\Delta(t)\ge 2-\delta\ge 1$. Assigning each $t\in F\cap \Omega$ either its own
+surplus or that of the origin charging $j$ yields a net gain of at least
+$|F\cap \Omega|/(2(|M|+1))$ outputs, whence Lemma~\ref{lem:finite}(1) gives
+$V_\mu(M)\ge m(M)+\mu(\Omega)/(2(|M|+1))>m(M)$.
+\end{proof}
+
+We next prove the Gallai--Edmonds decomposition and Theorem~\ref{thm:decomp}(1).
+
+\begin{proof}[Proof of Theorem~\ref{thm:decomp}(1)]
+\emph{Step 1: Self-contained Gallai--Edmonds decomposition.}
+We first prove by induction on $|V(G)|$ that for any finite graph $G$,
+choosing $S\subseteq V(G)$ to maximize $d(S)=\odd(G-S)-|S|$ and
+breaking ties by largest $|S|$ yields: (i) every component of $G-S$ is
+odd and factor-critical (that is, $K_i-v$ has a perfect matching for
+every $v\in K_i$); (ii) the bipartite incidence graph between $S$ and
+the components of $G-S$ has a matching saturating $S$; and
+(iii) $\nu(G)=(|V(G)|-d(S))/2$.
+
+For the base $|V(G)|\le 1$, take $S=\emptyset$. For the induction step,
+assume the claim for all smaller graphs, and let $S$ maximize $d(S)$
+with largest $|S|$. First, $G-S$ has no even component $K'$: otherwise
+deleting any $v\in K'$ increases $\odd(G-(S\cup\{v\}))$ by at least $1$,
+preserving $d$ with a strictly larger set. Let $K_1,\dots,K_p$ be the
+odd components of $G-S$. Fix $K_i$ and $v\in K_i$. If $K_i-v$ had no
+perfect matching, then by the induction hypothesis on $K_i-v$ there
+would exist $T\subseteq K_i\setminus\{v\}$ with $\odd((K_i-v)-T)>|T|$;
+by parity of $|K_i|-1$, $\odd((K_i-v)-T)\ge |T|+2$. Setting
+$S'=S\cup\{v\}\cup T$ gives $\odd(G-S')=\odd(G-S)-1+\odd((K_i-v)-T)\ge
+\odd(G-S)+|T|+1$, so $d(S')\ge d(S)$ with $|S'|>|S|$, contradicting
+maximality of $|S|$. Thus every $K_i$ is factor-critical. Next, for every nonempty
+$Y\subseteq S$, let $N(Y)$ be the set of components $K_i$ seeing $Y$ in
+$G$. Deleting $Y$ from $S$ merges the components in $N(Y)$ together with
+$Y$ into connected components of $G-(S\setminus Y)$; since the parity of
+$|Y|+\sum_{K_i\in N(Y)}|K_i|$ equals $|Y|+|N(Y)|\pmod 2$, the number of
+odd components lost in going from $G-S$ to $G-(S\setminus Y)$ is at
+most $|N(Y)|$, and if $|N(Y)|<|Y|$ then
+$d(S\setminus Y)\ge\odd(G-S)-|N(Y)|-(|S|-|Y|)>d(S)$, impossible. Hence
+$|N(Y)|\ge |Y|$ for all $Y\subseteq S$, so Hall's marriage theorem
+(equivalently, an unsaturated vertex of $S$ in a maximum incidence
+matching reaches along alternating paths only matched components $K_i$,
+yielding a subset $Y\subseteq S$ of reached vertices with $|N(Y)|<|Y|$)
+supplies an incidence matching sending $S$ into distinct components
+$K_i$. Matching each $s\in S$ to a neighbor in its assigned $K_i$,
+perfectly matching the remaining vertices of each assigned $K_i$, and
+leaving one vertex unmatched in each of the $d(S)$ unassigned components
+produces a matching of size $(|V(G)|-d(S))/2$. Since any matching leaves
+at least $\odd(G-S)-|S|=d(S)$ vertices unmatched, this is maximum,
+completing the induction.
+
+Now fix such an incidence matching from $S$ to $\{K_1,\dots,K_p\}$.
+Starting from all unassigned components, follow alternating paths in the
+incidence graph (from components to $S$ along unmatched incidences, and
+from $S$ back to components along matched incidences). Let $E'$ be the
+union of the reached components $E_1,\dots,E_g$, let $A'\subseteq S$ be
+the reached vertices of $S$, and set $R'=C\setminus(E'\cup A')$. By
+construction: (a) every neighbor of $E'$ outside $E'$ lies in $A'$, so
+there are no edges between $E'$ and $R'$; (b) flipping along an
+alternating path to any reached $E_i$ makes $E_i$ unassigned, so by
+factor-criticality every vertex of $E'$ is exposable; (c) the unreached
+vertices of $S$ are matched into the unreached components, so $R'$ has a
+perfect matching; and (d) any matching of $G$ leaves at least
+$g-|A'|=p-|S|=d(S)$ vertices unmatched inside $E'$, which is the entire
+deficiency of $G$, so every vertex outside $E'$ is saturated by every
+maximum matching. Hence $E'=E$, $A'=A$, and $R'=R$.
+
+\emph{Step 2: Reduction to $R\cup\{q\}$.}
+Since $G$ is triangle-free, $m(X)=|X|-\nu(G[X])$ for every
+$X\subseteq C$. If $q$ is compatible with some $v\in E$, take a maximum
+matching of $G$ leaving $v$ unmatched and serve $\{q,v\}$ with one
+light, giving $m(Z)=m(C)$. Whenever $m(Z)=m(C)$, Corollary~\ref{cor:trifree}
+and monotonicity give $V_\mu(Z)\ge V_\mu(C)\ge m(C)=m(Z)$, strictly
+under the strictness hypotheses by exposure of $q$
+(Lemma~\ref{lem:finite}(2)).
+
+Suppose now that $q$ has no $G$-neighbor in $E$ and $m(Z)>m(C)$. Since
+there are no edges of $G$ between distinct $E_i$ or between $E_i$ and
+$R\cup\{q\}$, the open translates of $E_1,\dots,E_g$ and $R\cup\{q\}$
+are pairwise disjoint. Hence
+\[
+ V_\mu(Z)\ge V_\mu(R\cup\{q\})+\sum_{i=1}^g V_\mu(E_i).
+\]
+For every $i$, Corollary~\ref{cor:trifree} gives
+$V_\mu(E_i)\ge m(E_i)=(|E_i|+1)/2$. Moreover, pairing each vertex of $A$
+with its neighbor in its assigned $E_i$ and perfectly matching the rest
+of $E_i$ covers $E\cup A$ using $\sum_{i=1}^g m(E_i)$ lights, so
+$m(Z)\le m(R\cup\{q\})+\sum_{i=1}^g m(E_i)$. Thus $V_\mu(R\cup\{q\})\ge
+m(R\cup\{q\})$ implies $V_\mu(Z)\ge m(Z)$. Under the strictness
+hypotheses, if $A\ne\emptyset$ then exposure of any $a\in A$ among $Z$
+(Lemma~\ref{lem:finite}(2)) yields strictness in the first inequality;
+if $A=\emptyset$, every compatible pair of $Z$ lies inside either
+$R\cup\{q\}$ or some $E_i$, so strictness on $R\cup\{q\}$ (whenever it
+has a compatible pair) and Corollary~\ref{cor:trifree} on $E_i$ give
+strictness on $Z$.
+
+\emph{Step 3: When $H[R]$ lacks a perfect matching.}
+By Step~2 we may work on $Z'=R\cup\{q\}$ with $G[R]$ having a perfect
+matching and $m(Z')=|R|/2+1$ (otherwise $m(Z')=|R|/2=m(R)$ and Step~2
+applies). Let $L$ be the graph on $R$ formed by $H[R]$ and all supported
+pairs of $q$ in $R$. No supported pair belongs to a perfect matching of
+$G[R]$ (else replacing that edge by one light serving the pair and $q$
+gives $m(Z')\le |R|/2$). Since $H[R]$ has no perfect matching, $L$ has
+no perfect matching either. By Step~1 (Tutte--Berge) and parity of $|R|$,
+there exists $B\subseteq R$ with $\odd(L-B)\ge |B|+2$.
+
+For the weak bound, apply Theorem~\ref{thm:integrated} with $Q=\{q\}$
+and $A=R\setminus B$. At any $t\in U$, $r(t)=0$ and the inactive set
+$I=I_A(t)\subseteq A$ has size $|I|\le 2$. Deleting $I$ from $L-B$ loses
+at most $2-|I|$ odd components: deleting $0$ or $1$ vertex loses at most
+$0$ or $1$ odd component, and if $|I|=2$ then $t-q$ lights both vertices
+of $I$ together with $q$, so $I$ is a supported pair (an edge of $L$),
+and deleting two adjacent vertices from a single component preserves the
+parity of what remains of that component, losing no odd components.
+Restricting from $L$ to $H$ can only split components and hence cannot
+decrease the number of odd components. Thus
+\[
+ |W_A(t)|+o(t)\ge (|R|-|B|-|I|)+(|B|+2-(2-|I|))=|R|,
+\]
+so Theorem~\ref{thm:integrated} gives
+$V_\mu(Z')-1\ge |R|/2$, i.e.\ $V_\mu(Z')\ge |R|/2+1=m(Z')$.
+
+For strictness: if $B\ne\emptyset$, exposure of any $b\in B$
+(Lemma~\ref{lem:finite}(2)) gives strictness immediately from
+$V_\mu(Z')>V_\mu((R\setminus B)\cup\{q\})\ge m(Z')$. Assume now that
+$B=\emptyset$, so $\odd(L)\ge 2$, and suppose equality $V_\mu(Z')=m(Z')$
+under the strictness hypotheses.
+
+First dispose of domination directly (without requiring $H[R]$ to be
+perfect). If every illuminating direction for $q$ illuminates some
+$i\in R$, then every $G$-neighbor of $q$ in $R\setminus\{i\}$ is also a
+$G$-neighbor of $i$ and hence independent in $G$ (by triangle-freeness
+of $G[R]$); thus $Z'\setminus\{i\}$ is triangle-free with
+$m(Z'\setminus\{i\})=m(Z')$, giving $V_\mu(Z')>V_\mu(Z'\setminus\{i\})
+\ge m(Z')$ by Lemma~\ref{lem:finite}(2) and Corollary~\ref{cor:trifree}.
+If every illuminating direction for $a\in R$ illuminates some
+$i\in R\setminus\{a\}$, then $i$ is the unique $G$-neighbor of $a$ in
+$R$, so $ai$ belongs to every perfect matching of $G[R]$; hence $a$ is
+incompatible with $q$ (otherwise $ai$ would be a supported pair in a
+perfect matching, contradicting $m(Z')=|R|/2+1$), $ai\in E(H[R])$, and
+$U+a$ is disjoint from $U+(R'\cup\{q\})$ where $R'=R\setminus\{a,i\}$.
+Deleting the edge $ai$ from $L$ preserves $G[R']$ perfect and preserves
+$\odd(L-\{a,i\})\ge\odd(L)\ge 2$ (removing two adjacent vertices from a
+component preserves its parity), so the weak bound above still gives
+$V_\mu(R'\cup\{q\})\ge |R'|/2+1$, whence exposure of $i$ gives
+$V_\mu(Z')>V_\mu(R'\cup\{q\})+1\ge |R|/2+1=m(Z')$. Thus we may assume
+the non-domination hypothesis of Lemma~\ref{lem:patch} on $R$.
+
+If $H[R]$ is edgeless, separate $q$ strictly from $\conv(R)$ by a linear
+functional $\ell$ with $\ell(q)>\max_{i\in R}\ell(i)$, and choose a
+nonempty open patch $\Omega\subset U$ near $\inf_U\ell$ so that $t+i\notin
+U+q$ for all $t\in \Omega$ and $i\in R$. For any finite $F\subset U$, all
+active outputs are unique (Lemma~\ref{lem:midpoint}(2)), and every
+inactive output $t+i$ ($t\in F\cap \Omega$, $i\in I_R(t)$) avoids $U+q$ and
+all active outputs (one-sided midpoint blocking of
+Lemma~\ref{lem:midpoint}(2)), with multiplicity at most $2$ (since
+$G[R]$ is triangle-free). Assigning weight $1$ to each active label and
+weight $1/2$ to each inactive label on $F\cap \Omega$ yields at least $|R|/2$
+per input (off $\Omega$ the count is $|W_R(t)|\ge |R|/2$), with strict gain $+1/2$
+on $F\cap\Omega$ whenever at least one label is
+active. Since $|I_R(t)|\le 2$, at least one label is active automatically
+if $|R|\ge 4$, while if $|R|=2$ the two labels form a perfect-matching
+edge of $G[R]$ and hence cannot be a supported pair ($|I_R(t)|\le 1$).
+Lemma~\ref{lem:finite}(1) then yields $V_\mu(Z')\ge |R|/2+1+\mu(\Omega)/2>m(Z')$.
+
+If $H[R]$ has an edge, run the weak balance proof of
+Proposition~\ref{prop:sparse-comp}(1) on the entire set $R$ with
+$B=X=\emptyset$ and $J_0=L$ (that proof and the two-uncharged-start
+exclusion of Proposition~\ref{prop:sparse-comp}(2) use only even order
+and $\odd(L-D)\ge 2$ for every supported pair $D$, which holds by parity
+since $\odd(L)\ge 2$ and $D\in E(L)$; no connectivity or perfect
+matching of $H[R]$ is needed). At any ordered edge $ij\in E(H[R])$,
+take an exclusive patch $\Omega\subset U$ near $i$ off translate boundaries
+so that $i$, $j$, and all but at most one $H$-neighbor of $i$ are
+exclusive (Lemma~\ref{lem:patch}(2)). Equality requires some finite $F$
+and an active patch input $t\in F\cap \Omega$ with $\Delta(t)=0$. By
+Lemma~\ref{lem:patch}(3) and the two-uncharged-start exclusion, no
+nonisolated vertex of $H[R]$ has $\deg_{H[R]}\le 2$. At any nonisolated $i$,
+the $\deg_{H[R]}(i)\ge 3$ unavailable starts at its patch input with $\Delta(t)=0$ force
+$d(t)=g(t)=2$, $T(t)=0$, and $\deg_{H[R]}(i)\le 4$. Because every suppression
+and charged pair stays inside one connected component of $H[R]$, each
+connected component $M$ of $H[R]$ contains exactly $d_M+g_M$ unsuppressed
+start roles (counting its own inactive labels and uncharged paths). If
+$\deg_{H[R]}(i)=4$, all $4$ unsuppressed starts lie in $i$'s $H$-component $M$
+and are unavailable for cycles, leaving only $4$ end roles, so there is
+no odd cycle, $p(t)=2$, and both odd paths and both inactive vertices
+lie in $M$; hence $M$ has even order. By the handshaking lemma, any
+odd-order nontrivial $H$-component (having all degrees in $\{3,4\}$)
+would contain a degree-$4$ vertex, impossible. Consequently every odd
+component of $L$ (there are at least $2$) must contain an isolated
+vertex of $H[R]$. Two $H$-isolates consume at least $2$ of the $4$ total
+$d+g$ start slots (each is either inactive or an uncharged singleton
+path), leaving at most $2$ unsuppressed start roles in every nontrivial
+$H$-component---contradicting the at least $3$ unsuppressed start roles
+at the patch input with $\Delta(t)=0$ of any nonisolated vertex. This completes Step~3.
+\end{proof}
+
+\section{Independent component tests: vertex covers and sparse variable barriers}\label{sec:components}
+
+We now prove Theorem~\ref{thm:vcover}, Theorem~\ref{thm:sparse}, and
+Theorem~\ref{thm:decomp}(2) for these two criteria. The third criterion
+follows in Section~\ref{sec:sides}.
+Throughout this section, by Theorem~\ref{thm:decomp}(1) we write $C=R$
+for the Gallai--Edmonds perfect remainder of $G$ and work on
+$Z_{\mathrm{rem}}=C\cup\{q\}$ (denoted $Z$ within this section when no
+confusion with the original ambient set arises), where $C$ has even
+order, $H$ has a perfect matching on $C$, and $m(Z_{\mathrm{rem}})=|C|/2+1$
+(so no supported pair extends to a perfect matching of $G$).
+
+\subsection{Allowed-edge vertex covers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:vcover} from Theorem~\ref{thm:sparse}]
+Fix a connected component $J$ of $H$ (even order, with a perfect
+matching in $H[J]$), write $L=L_J$, and fix $y\in J$ such that $B_0$
+meets every supported pair in $J$. Apply the Gallai--Edmonds
+decomposition of Section~\ref{sec:integrated} to $L-y$ (which has odd
+order and deficiency $1$, since $L$ has a perfect matching): write $E$
+for its exposable vertices, $A$ for the neighbors of $E$ outside $E$ in
+$L-y$, and $R$ for the remaining vertices of $L-y$. Then $L[E]$ has
+$|A|+1$ odd factor-critical components (\emph{pieces}), no edge of $L$
+joins $E$ to $R$, and $R$ has a perfect matching. Put $B=A\cup\{y\}$.
+Every perfect matching of $L$ matches $B$ bijectively into the $|B|$
+pieces of $E$ and pairs $R$ internally. In particular, $B_0\subseteq B$:
+no vertex of $E$ lies in $B_0$ (as each $e\in E$ is exposable in $L-y$,
+so $L-\{y,e\}$ has a perfect matching), and no vertex of $R$ is joined
+to $y$ by allowed edges (as no edge of any perfect matching of $L$ joins
+$R$ to $B\cup E$).
+
+We claim that every edge of $L$ between $B_0$ and $E$ is allowed. Fix a
+perfect matching $M$ of $L$, and for each $a\in B$ let $P_a$ be the
+piece matched to $a$ by $M$. Form a digraph on $B$ by drawing $a\to b$
+whenever $P_a$ has an $L$-neighbor at $b$. First, every $a\in B$ is
+reachable from $y$: choose a matching of $L-y$ exposing a vertex of
+$P_a$; it sends $A$ bijectively to the pieces other than $P_a$, and the
+symmetric difference with $M$'s piece-assignment contains a directed
+path from $y$ to $a$. Second, an edge of $L$ from $P_a$ to $b$ is allowed if and
+only if the arc $a\to b$ lies on a directed cycle (including a loop
+$a\to a$): a second perfect matching using that edge permutes the piece
+assignments (putting $a\to b$ in a cycle), and conversely rotating the
+piece assignments around a directed cycle through $a\to b$ and using
+factor-criticality inside each piece produces a perfect matching using
+that edge. Hence any allowed-edge path from $y$ to $b\in B$ stays within
+the strongly connected component of $y$ in the digraph on $B$. For any
+$b\in B_0$, $b$ can therefore reach $y$, which reaches every $a\in B$;
+thus every arc $a\to b$ closes into a directed cycle, proving the claim.
+
+Now let $D$ be any supported pair in $J$, meeting $B_0$ at some vertex
+$b\in B_0$. Because no supported pair in $J$ extends to a perfect
+matching of $L$ (as $m(Z)=|C|/2+1$ and all components of $H$ outside $J$
+have perfect matchings), the edge $D$ is not allowed in $L$. By the
+claim, the other endpoint $w$ of $D$ cannot lie in $E$, so $w\in B\cup R$.
+If $w\in B$, then $B\cup D=B$, and $L-B$ has $|B|$ odd components
+(the pieces of $E$). If $w\in R$, then deleting $w$ from the even-order
+component of $L[R]$ containing $w$ creates at least one additional odd
+component, so $\odd(L-(B\cup D))\ge |B|+1=|B\cup D|$. Restricting from
+$L$ to $H[J]$ cannot decrease the number of odd components, so
+\[
+ \odd(H[J]-(B\cup D))\ge \odd(L-(B\cup D))\ge |B\cup D|.
+\]
+Since $J$ is a connected component of $H$ of even order at least $2$,
+every vertex of $B\ni y$ is nonisolated in $H[J]$. Thus $B$ with
+$X=\emptyset$ satisfies Theorem~\ref{thm:sparse} using $H[J]$ alone. For the special case where
+all supported pairs share a common endpoint $y$, $B_0\ni y$ meets every
+supported pair immediately.
+\end{proof}
+
+\subsection{Sparse variable barriers}
+
+Before proving Theorem~\ref{thm:sparse}, we establish the dominated-leaf
+reduction that recovers supporting slacks for strictness across all
+component tests (both Theorem~\ref{thm:sparse} and Section~\ref{sec:sides}).
+
+\begin{lemma}[Dominated-leaf reduction]\label{lem:leaf}
+Suppose $Z=C\cup\{q\}$ satisfies the strictness hypotheses, $H$ has a
+perfect matching on $C$, and $m(Z)=|C|/2+1$. If there exist distinct
+$a\in Z$ and $i\in C$ such that every illuminating direction for $a$
+also illuminates $i$:
+\begin{enumerate}
+\item If $a=q$, then $V_\mu(Z)>m(Z)$.
+\item If $a\in C$, then $a$ has $i$ as its sole $G$-neighbor, $ai\in E(H)$
+      belongs to every perfect matching of $G$, and setting
+      $R'=C\setminus\{a,i\}$ gives $m(R'\cup\{q\})=|R'|/2+1$, $H[R']$
+      retaining a perfect matching, and $V_\mu(Z)>V_\mu(R'\cup\{q\})+1$.
+      Moreover, the sparse-barrier hypotheses of Theorem~\ref{thm:sparse}
+      (on $J_0=L_J$ or $J_0=H[J]$) persist on $J\setminus\{a,i\}$ upon
+      restricting $B,X,X_D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Deleting $i$ preserves $m(Z\setminus\{i\})=m(Z)$ (any light of $q$
+automatically lights $i$). Moreover, every $G$-neighbor of $q$ in
+$C\setminus\{i\}$ is also a $G$-neighbor of $i$ (since every light of
+$q$ lights $i$), so the $G$-neighbors of $q$ in $C\setminus\{i\}$ are
+pairwise nonadjacent by triangle-freeness of $G[C]$. Hence
+$Z\setminus\{i\}$ is triangle-free, and Corollary~\ref{cor:trifree}
+together with exposure of $i$ (Lemma~\ref{lem:finite}(2)) gives
+$V_\mu(Z)>V_\mu(Z\setminus\{i\})\ge m(Z\setminus\{i\})=m(Z)$.
+
+(2) Since $G$ is triangle-free and every light of $a$ lights $i$, $i$ is
+the unique $G$-neighbor of $a$, so $ai$ belongs to every perfect
+matching of $G$. Hence $q$ cannot be compatible with $a$ (otherwise any
+light of $\{q,a\}$ would also light $i$, making $ai$ a supported pair in
+a perfect matching, contradicting $m(Z)=|C|/2+1$). By
+Lemma~\ref{lem:midpoint}(1), $ai\in E(H)$, and the open translate $U+a$
+is disjoint from $U+(R'\cup\{q\})$. Thus $H[R']$ retains a perfect
+matching, $m(R'\cup\{q\})=|R'|/2+1$ (adding a light for $ai$ to any
+cover of $R'\cup\{q\}$ covers $Z$), and exposure of $i$ among $Z$
+(Lemma~\ref{lem:finite}(2)) yields
+\[
+ V_\mu(Z)>V_\mu(Z\setminus\{i\})=V_\mu(R'\cup\{q\})+1.
+\]
+Finally, if $a,i\in J$ in Theorem~\ref{thm:sparse}, conditions~(2)--(3)
+persist immediately on $J\setminus\{a,i\}$. For condition~(1) on a
+surviving supported pair $D$, restrict $S'_D=S_D\setminus\{a,i\}$. Since
+$ai\in E(H[J])\subseteq E(J_0)$: if $\{a,i\}\cap S_D=\emptyset$, then
+$a,i$ lie in the same component of $J_0-S_D$, and deleting two vertices
+from one component preserves its parity, so $\odd$ cannot drop; if
+$|\{a,i\}\cap S_D|=1$, deleting the other vertex loses at most $1$ odd
+component while $|S_D|$ drops by $1$; if $\{a,i\}\subseteq S_D$, $\odd$
+is unchanged while $|S_D|$ drops by $2$. Thus
+$\odd(J'_0-S'_D)\ge |S'_D|$ persists in all cases.
+\end{proof}
+
+We now prove the finite-sample counting bound and strictness for a
+single component $J$ satisfying Theorem~\ref{thm:sparse}.
+
+\begin{proposition}[Component count for sparse variable barriers]\label{prop:sparse-comp}
+Let $Z=C\cup\{q\}$ have $H$ perfect on $C$ and $m(Z)=|C|/2+1$, and let
+$J$ be a connected component of $H$ satisfying Theorem~\ref{thm:sparse}
+with disjoint $B,X\subseteq J$ and $J_0\in\{H[J],L_J\}$.
+\begin{enumerate}
+\item For every finite $F\subset U$, the active outputs
+      $A_J(F)=\{t+i : t\in F,\ i\in J\cap W_C(t)\}$ satisfy
+      \begin{equation}\label{eq:comp-weak}
+       |A_J(F)|\ge \frac{|J|}{2}|F|.
+      \end{equation}
+\item Under the strictness hypotheses for $(Z,\mu)$, if the
+      non-domination hypothesis of Lemma~\ref{lem:patch} holds on $C$,
+      and either $J_0=L_J$ or $B\cup X$ contains a nonisolated vertex of
+      $H[J]$, then there exist a nonempty open patch $\Omega\subset U$ and a
+      constant $c_J>0$ such that for every finite $F\subset U$, letting
+      $E_J(F)=\{t+i : t\in F\cap \Omega,\ i\in J\setminus W_C(t),\ t+i\notin
+      U+(Z\setminus\{i\})\}$, we have
+      \begin{equation}\label{eq:comp-strict}
+       |A_J(F)\cup E_J(F)|\ge \frac{|J|}{2}|F| + c_J|F\cap \Omega|.
+      \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Fix a finite $F\subset U$. At each $t\in F$, let $D(t)=J\cap I_C(t)$ be
+the set of $d(t)=|D(t)|\le 2$ inactive labels in $J$, and let $D_J(t)$
+be the directed shift graph on $W_J(t)=J\setminus D(t)$ from
+Lemma~\ref{lem:midpoint}(3) (its edges lie in $H[J]$). Let $p(t)$ count
+odd-order directed paths in $D_J(t)$.
+
+Define the selected arrows $\mathcal{S}$ at each $t\in F$ as follows:
+\begin{itemize}
+\item when $d(t)=0$, select no arrows;
+\item when $d(t)=1$, on each directed odd cycle of $D_J(t)$ select the
+      edges retained by conditions~(2)--(3) of Theorem~\ref{thm:sparse}
+      (at least $5$ edges if the cycle avoids $B$, at least $3$ edges if
+      it meets $B$);
+\item when $d(t)=2$, write $D=D(t)$ (a supported pair in $J$) and
+      $S_D=B\cup D\cup X_D$; on each directed odd cycle avoiding $S_D$,
+      select every arrow with neither endpoint in $X$ (at least $5$
+      arrows by condition~(2)), and select no arrows on odd cycles
+      meeting $S_D$.
+\end{itemize}
+Apply Lemma~\ref{lem:roles} on $A=J$ (with $Q=\{q\}$). Let $g(t)$ be the
+number of uncharged paths in $D_J(t)$, $T(t)$ the number of transfers
+sent from $t$, and $L(t)$ the number of selected arrows at $t$. Since
+total transfers sent equal total transfers received over $F$,
+$|A_J(F)|=\frac{|J|}{2}|F|+\frac{1}{2}\sum_{t\in F} \Delta(t)$, where
+\begin{equation}\label{eq:sparse-bal}
+ \Delta(t)=g(t)-d(t)+T(t),\qquad T(t)\ge L(t)-2(d(t)+g(t)).
+\end{equation}
+
+\emph{Proof of~(1) ($\Delta(t)\ge 0$ for all $t\in F$).}
+If $g(t)\ge d(t)$, then $\Delta(t)\ge 0$. Suppose $g(t)<d(t)$.
+\begin{itemize}
+\item If $d(t)=1$, then $g(t)=0$; since $|J|-1$ is odd and all charged
+      paths have order $2$, $D_J(t)$ contains at least one odd cycle, so
+      $L(t)\ge 3$ and $T(t)\ge 3-2=1$, giving $\Delta(t)\ge 0$.
+\item If $d(t)=2$, put $S_D=B\cup D\cup X_D$ and
+      $k=\odd(J_0-S_D)-|S_D|\ge 0$. Let $M_0$ and $M_1$ count the
+      directed odd cycles of $D_J(t)$ avoiding and meeting $S_D$,
+      respectively. Form a matching in $J_0$ on $W_J(t)$ by taking all
+      charged pairs, alternating edges on every even cycle and even
+      path, alternating edges on each odd path leaving one chosen
+      endpoint unmatched, and alternating edges on each odd cycle
+      leaving one chosen vertex unmatched (choosing a vertex inside
+      $S_D$ on each cycle meeting $S_D$). Let $e$ and $a$ be the numbers
+      of unmatched active vertices outside and inside $S_D$,
+      respectively. Each odd component of $J_0-S_D$ either contains an
+      unmatched vertex outside $S_D$ or is matched outward into
+      $S_D\setminus D$; since $|S_D\setminus D|=|S_D|-2$, at most
+      $|S_D|-2-a$ odd components of $J_0-S_D$ can be matched outward,
+      yielding
+      \begin{equation}\label{eq:matching-ineq}
+       e-a\ge \odd(J_0-S_D)-(|S_D|-2)=2+k,\qquad
+       p(t)+M_0\ge 2+k+M_1.
+      \end{equation}
+      (Here the second inequality uses $e\le p(t)+M_0$ and $a\ge M_1$.)
+      If $M_0\ge 2$, then $L(t)\ge 10$ and~\eqref{eq:sparse-bal} gives
+      $T(t)\ge 10-2(2+g(t))\ge 4$ for $g(t)=1$ (or $\ge 6$ for $g(t)=0$),
+      giving $\Delta(t)\ge 3$. Otherwise $g(t)<2$ and~\eqref{eq:matching-ineq}
+      force $k=0$, $p(t)=g(t)=M_0=1$, and $M_1=0$.
+
+      Let $P$ be the sole odd uncharged path and $O$ the sole odd cycle
+      (avoiding $S_D$). Fix an alternating matching as above leaving one
+      endpoint $u$ of $P$ and one vertex of $O$ unmatched, so $e-a=2$
+      with $e=2, a=0$ (we call such a matching \emph{tight}, and we say that a matching
+      \emph{exposes} the vertices that it leaves unmatched). Thus every vertex of $S_D\setminus D$ is matched
+      into a distinct odd component of $J_0-S_D$, and $u$ and $O$ lie in
+      the two unmatched odd components $U_P\ne U_O$ of $J_0-S_D$. We
+      claim that the role chain of $\phi_t$ starting at $u$ stays
+      outside $S_D\cup U_O$: indeed, any step inside $J_0-S_D$ stays in
+      its component unless it steps onto a vertex $v\in S_D$ belonging
+      to a charged pair crossing between $S_D$ and $J_0-S_D$. For such a
+      charged pair $v\leftrightarrow w$ ($v\in S_D$, $w\notin S_D$),
+      neither endpoint can lie in $X$ or $D$ (selected arrows avoid $X$
+      and $D$ is inactive), so $v\in B$. Its originating cycle therefore
+      met $B$, hence sent at $d=1$; by condition~(3) of
+      Theorem~\ref{thm:sparse}, since the crossing edge $vw$ was
+      selected, the other cycle neighbor of $w$ (the flank of $vw$
+      beyond $w$) must also lie in $B\subseteq S_D$. Therefore a step
+      from outside $S_D$ can never enter the pair $v\leftrightarrow w$ at
+      $w$ (whose flank is in $B$), and can only enter at $v\in B$, which
+      crosses to $w\notin S_D$ in the outward-matched odd component of
+      $v$, distinct from $U_O$. Repeating this inductively, the chain
+      from $u$ stays inside $U_P$ and outward-matched odd components of
+      $J_0-S_D$, never entering $S_D\cup U_O$ (the \emph{pivotal-crossing
+      argument});
+      reversing the alternating matching on $P$ gives the same property
+      for the other endpoint of $P$. Since an extension of $O\subseteq
+      U_O$ requires an $H$-edge into $U_O$, neither endpoint chain of
+      $P$ can supply an extension of $O$ (they lie in components of
+      $J_0-S_D$ disjoint from $U_O$, with no $J_0$-edge to $U_O$).
+      Thus at most $2(2+1)-2=4$ unsuppressed roles are available for
+      $O$, giving $T(t)\ge L(t)-4\ge 1$ and $\Delta(t)\ge 0$.
+\end{itemize}
+Summing $\Delta(t)\ge 0$ over $t\in F$ proves~(1).
+
+\emph{Proof of~(2) (strictness on $J$).}
+Suppose~(2) fails (meaning there is no open patch $\Omega$ with uniform
+positive gain, so for every open patch $\Omega$ and every $c>0$ there is a
+finite $F\subset U$ with total gain less than $c|F\cap \Omega|$, and in
+particular with $F\cap\Omega\ne\emptyset$). First, if
+$H[J]$ is bipartite, take any edge $ij\in E(H[J])$ and its exclusive
+patch $\Omega$ from Lemma~\ref{lem:patch}(2). There are no directed odd
+cycles ($T=0$, no charged pairs); on $t\in F\cap \Omega$, any inactive
+exclusive label gives an output in $E_J(F)$, and otherwise both $i,j$
+start uncharged paths ($g(t)\ge 2$). If $\Delta(t)=0$, then $g(t)=d(t)=2$ and
+both paths must be odd (if one is even, $p\le 1$, contradicting
+$p\ge 2+k$ from~\eqref{eq:matching-ineq}). Joining the two starts by
+$ij$ produces a single even path, leaving $0$ unmatched vertices outside
+$S_D$, contradicting $e-a\ge 2$. Thus $\Delta(t)\ge 1$ on all active patch
+inputs, giving~(2) with $c_J=1/2$.
+
+Assume now that $H[J]$ is nonbipartite. We first prove a general
+\emph{two-uncharged-start exclusion}: for any edge $ij\in E(H[J])$ and
+its exclusive patch $\Omega$ from Lemma~\ref{lem:patch}(2), at any active
+input $t\in F\cap \Omega$ where both $i$ and $j$ start uncharged paths, we
+have $\Delta(t)\ge 1$. Indeed, suppose $\Delta(t)=0$. By Lemma~\ref{lem:patch}(2),
+both $\operatorname{start}(i)$ and $\operatorname{start}(j)$ are
+unsuppressed and unavailable for cycle extensions (as all selected
+arrows lie on cycles here). Since $g(t)\ge 2$, $\Delta(t)=0$ forces
+$g(t)=d(t)=2$ and $T(t)=0$. Joining the two uncharged paths at their
+starts by $ij\in E(H[J])\subseteq E(J_0)$ produces a single path $P'$
+contributing at most $1$ unmatched vertex in~\eqref{eq:matching-ineq},
+forcing $M_0\ge 1+k+M_1$. If $M_0\ge 2$, then $L(t)\ge 10$ against at
+most $2(2+2)-2=6$ available roles, giving $T(t)\ge 4$, contradiction.
+Hence $k=0$, $M_0=1$, $M_1=0$, and $P'$ must have odd order (so one of
+the two original paths is odd and the other is even). Exposing either
+endpoint of $P'$ separately (keeping all charged pairs matched) shows by
+the exact same pivotal-crossing argument as in~(1) that both endpoint
+chains of $P'$ stay outside $S_D\cup U_O$ and are distinct from
+$\operatorname{start}(i),\operatorname{start}(j)$ (even if an original
+uncharged path was a singleton, its end role at $P'$'s endpoint is
+distinct from its start role). This excludes $4$ of the $8$ unsuppressed
+roles, leaving at most $4$ for $L(t)\ge 5$, forcing $T(t)\ge 1$,
+contradiction. (Notice that both~(1) and this two-uncharged-start
+exclusion require only even order of $J$ and $\odd(J_0-S_D)\ge |S_D|$,
+not connectivity or a perfect matching of $H[J]$, as used in Step~3 of
+Theorem~\ref{thm:decomp}(1).)
+
+We now finish~(2) in three cases:
+\begin{itemize}
+\item \emph{Case A: $H[J]$ has a vertex $j$ of degree $\le 2$, or a
+      nonisolated vertex $j\in X$.} Pick a neighbor $i$ of $j$ in $H[J]$
+      and take the patch $\Omega$ of Lemma~\ref{lem:patch}(2)--(3). For
+      $j\in X$, no selected arrow has an endpoint in $X$, so $j$ can
+      never belong to a charged pair; for $\deg_{H[J]}(j)\le 2$,
+      Lemma~\ref{lem:patch}(3) precludes $j$ from starting a charged
+      pair. Thus at every active $t\in F\cap \Omega$, both $i$ and $j$ start
+      uncharged paths, giving $\Delta(t)\ge 1$ by the two-uncharged-start
+      exclusion and proving~(2) with $c_J=1/2$.
+\item \emph{Case B: $B$ contains a nonisolated vertex $i$ of $H[J]$
+      (and every vertex of $H[J]$ has degree $\ge 3$ unless isolated).}
+      Take an open patch $\Omega\subset U$ near $i$ off the finitely many
+      boundaries of translates so that $t+i$ and $t+j$ for all but at
+      most one $H$-neighbor $j$ of $i$ are exclusive (indeed near $i$
+      the only possible competitor for $t+j$ is $U+i$ by
+      Lemma~\ref{lem:midpoint}(1), and $t-i$ can illuminate at most one
+      $H$-neighbor of $i$ by triangle-freeness). Since $\deg_{H[J]}(i)\ge 3$,
+      there are at least two exclusive $H$-neighbors $j_1,j_2$ of $i$.
+      On active $t\in F\cap \Omega$, $\operatorname{start}(i)$,
+      $\operatorname{start}(j_1)$, and $\operatorname{start}(j_2)$ are
+      three distinct unsuppressed start roles unavailable for cycle
+      extensions (Lemma~\ref{lem:patch}(2)). By Lemma~\ref{lem:roles}(3),
+      $d(t)+g(t)\ge 3$. If $\Delta(t)=0$, since $g(t)\le d(t)$ and $d(t)\le 2$,
+      either $d(t)=2,g(t)=1$ (which forces $M_0\ge 1$ and
+      $T(t)\ge 5-(6-3)=2$, giving $\Delta(t)\ge 1$) or $d(t)=g(t)=2$ and
+      $T(t)=0$. In the latter case, $M_0\le 1$ (since $L(t)\le 8-3=5$).
+      Because $i\in B\subseteq S_D$ starts an uncharged path, exposing
+      $i$ inside $S_D$ ($a\ge 1$) precludes two odd uncharged paths: two
+      odd paths with one exposed vertex $i\in S_D$ would give
+      $e\le 1, a\ge 1$, so $e-a\le 0$ before counting cycles, forcing
+      $M_0\ge 2$. Thus $p(t)=1$, $k=0$, $M_0=1$, $M_1=0$, and $i$ starts
+      the even uncharged path $P_0$. Match consecutive pairs along $P_0$
+      starting \emph{with} $i$ (so the first matched edge enters an
+      outward-matched odd component $G_1$ of $J_0-S_D$, since $a=0$ in
+      the tight matching). Following $P_0$ along each subsequent unmatched
+      edge either stays inside the current outward-matched odd component
+      (in which case the next matched edge cannot leave that component,
+      as its unique outward match was already traversed and $P_0$ is
+      simple) or returns to $S_D$ (in which case the next matched edge
+      again enters an outward-matched odd component of $J_0-S_D$). By
+      induction, every even-indexed vertex of $P_0$---in particular its
+      far end---lies in an outward-matched odd component of $J_0-S_D$,
+      distinct from $U_O$. By the pivotal-crossing argument, the role
+      chain of the far end of $P_0$ misses $S_D\cup U_O$, as do both
+      endpoint chains of the odd path $P$. Together with the terminal
+      role $\operatorname{start}(i)$ (distinct from those three chains,
+      since $i\in S_D$ while the three chains stay outside $S_D$), this
+      excludes $4$ of the $8$ unsuppressed roles, contradicting
+      $L(t)\ge 5$ and $T(t)=0$. Thus $\Delta(t)\ge 1$ on all active patch
+      inputs, giving~(2) with $c_J=1/2$.
+\item \emph{Case C: Every vertex of $B\cup X$ is isolated in $H[J]$
+      (so $J_0=L_J$, and every nonisolated vertex of $H[J]$ has
+      $\deg_{H[J]}\ge 3$).} Here all arrows of every odd cycle of $H[J]$ are
+      selected at $d=1,2$. For any nonisolated $i\in J$, on the patch
+      $\Omega$ near $i$ as in Case~B, $\deg_{H[J]}(i)$ exclusive/start roles yield
+      $3\le\deg_{H[J]}(i)\le d(t)+g(t)\le 2d(t)\le 4$ whenever $\Delta(t)=0$ (with
+      $d=g=2, T=0$ as in Case~B). Thus every nonisolated vertex has
+      $\deg_{H[J]}\in\{3,4\}$. Moreover, if $\deg_{H[J]}(i)=4$, all $4$ start roles
+      are unavailable, leaving only $4$ roles (so $M_0=0$, $p=2$, $k=0$,
+      and since $J$ is connected in $H$, all vertices lie in $J$, which
+      already has even order).
+
+      Call an input $s\in F$ a \emph{zero origin} if $\Delta(s)=0$ and
+      $T(s)>0$. Fix an ordered edge $ij\in E(H[J])$ and its exclusive
+      patch $\Omega_{ij}$. If no finite $F\subset U$ had an active $t\in F\cap \Omega_{ij}$ with
+      $\Delta(t)=0$, charged start $j$ from a zero origin $s$, and every
+      transfer arriving at $s$ also from a zero origin, then for every finite
+      $F\subset U$ each $t\in F\cap \Omega_{ij}$ would have either an inactive exclusive output, or
+      $\Delta(t)\ge 1$, or a charged start $j$ that traces back (in at most two steps)
+      to an input with $\Delta\ge 1$. Since a given origin determines its
+      patch recipient via the unique arrow entering $j$, and each input
+      sends at most $|J|$ transfers, each positive-balance input is
+      charged at most $|J|+2$ times, yielding~(2) with
+      $c_J=1/(2(|J|+2))$.
+
+      Assume therefore that for every ordered edge $ij\in E(H[J])$,
+      there exist a finite $F\subset U$ and a zero origin $s\in F$ (with
+      all incoming transfers from zero origins in $F$) whose sending
+      cycle $\Pi$ passes through $j$ and transfers on the arrow entering
+      $j$. All zero origins below are taken across all finite samples
+      $F\subset U$. At every zero origin, $d=1, g=0$ is impossible
+      (an avoiding odd cycle costs at least $5$ selections against $2$
+      roles) and $d=2, g=0$ is impossible (two avoiding odd cycles cost
+      at least $10$); hence $d=2, p=g=M_0=1, M_1=0, k=0, T=1$, and
+      tightness excludes both $P$-chains, leaving exactly $4$ extensions
+      so that $\Pi$ is a pentagon. In particular, $\Pi$ avoids $i$ (an arrow $i\to j$ on
+      $\Pi$ would charge $j\to i$ at $t$, which is impossible since $t+i$ is
+      exclusive; $j\to i$ on $\Pi$ is impossible by the
+      two-predecessor exclusion of Lemma~\ref{lem:patch}(2)(b); and triangle-freeness excludes $i\in \Pi$
+      without using $ij$). Its $4$ other arrows use all $4$ chains from
+      $D$ (forming four walks in $H[J]$ whose intermediate vertices lie
+      on charged pairs, each directed edge across a charged pair used at
+      most once). Since
+      $k=0$, no isolated vertex of $H[J]$ can lie in $S_D\setminus D$
+      (it would be an unmatched active singleton inside $S_D$, impossible
+      since $a=0$). Since $J$ is a connected component of $H$ of even
+      order $\ge 2$, $J$ has no isolated vertices in $H[J]$ at all, so
+      $B=X=\emptyset$ and $S_D=D$ at every zero origin.
+
+      Hence at every zero origin, $L_J-D$ has exactly two odd components,
+      containing the odd path $P$ and the pentagon $\Pi$ separately, and
+      both see $D$ in $H[J]$ (since $J$ is connected in $H$). Choose a
+      smallest odd component $A_0$ of $L_J-D$ over both odd components
+      and over all zero origins; let $N_0$ be the other odd component of
+      $L_J-D$, and choose $y\in D$ with an $H$-neighbor in $N_0$, writing
+      $D=\{y,z\}$.
+
+      \emph{Claim:} At every zero origin whose pentagon $\Pi'$ meets $A_0$,
+      its inactive pair $D'$ contains $y$.
+      \emph{Proof of Claim.} First suppose $D'\cap A_0=\emptyset$. If
+      $D'=D$ we are done. Otherwise the four extension walks start
+      outside $A_0$ and $\Pi'\subseteq A_0\cup D$ (if $\Pi'$ uses both
+      $y,z$, they are consecutive by triangle-freeness, so $\Pi'\setminus D$
+      is connected and lies in $A_0$). Each vertex of $D\cap \Pi'$
+      accounts for at most $2$ extensions ending there (at most $3$ if
+      both $y,z\in \Pi'$, as their common edge is counted once); each
+      vertex of $D\cap D'$ starts at most $2$ walks; and counting the
+      first entrance into $A_0$, each remaining vertex of $D$ admits at
+      most $1$ walk entering $A_0$ (it must lie on a charged pair: if
+      its partner lies in $A_0$ it can enter only across that pair, and
+      if its partner lies outside $A_0$ it can enter only after
+      traversing that pair toward the $D$-vertex, so the two
+      orientations cannot double-count). Since $D'\ne D$, the only way to
+      obtain $4$ extensions is $|D\cap D'|=1$ and the other member of $D$
+      lying on $\Pi'$. Then $|\Pi'\cap A_0|=4$, leaving $|A_0|-4$ (odd)
+      vertices in $A_0\setminus \Pi'$ whose only external neighbors in
+      $L_J\setminus \Pi'$ lie in $D$ (vertices of $\Pi'$ are already
+      reserved), so $A_0\setminus \Pi'$ cannot pair off internally, forcing
+      the
+      odd path $P'$ to meet $A_0$---impossible because $P'$ and $\Pi'$ lie
+      in different components of $L_J-D'$, whereas $A_0$ is connected in
+      $L_J-D'$. Now suppose $D'\cap A_0\ne\emptyset$. Since $D'$ is an edge
+      of $L_J$, its other endpoint lies in $A_0\cup D$. If $D'\subseteq
+      A_0$, then $D\cup N_0$ stays connected in $L_J-D'$ while all other
+      components outside $A_0$ remain even, forcing at least one of the
+      two odd components of $L_J-D'$ to lie strictly inside $A_0$,
+      contradicting minimality of $A_0$. If $D'$ uses one vertex of $D$
+      and the other vertex of $D$ still sees $N_0$, the same argument
+      contradicts minimality of $A_0$. Hence $y\in D'$ (and $N_0$ sees only
+      $y$ in $D$ when $D'\ne D$), proving the claim.
+
+      Finally, by the ordered-edge property on $A_0$, some zero-origin
+      pentagon meets $A_0$, and hence $y$ has an $H$-neighbor $u\in A_0$
+      (if every such origin has $D'=D$, the four walks reach $A_0$ from
+      $y$; otherwise $N_0$ sees only $y$ in $D$, so at the original origin
+      for $D$ the pentagon cannot lie in $N_0$, putting it in $A_0$). By
+      the Claim, no zero-origin pentagon containing $y$ can meet $A_0$.
+      Moreover, at least three $H$-neighbors of $y$ outside $A_0$ must
+      lie next to $y$ on zero-origin pentagons (if only two did, picking
+      one of them as $i$ for the ordered edge $iy$ would force a
+      zero-origin pentagon through $y$ avoiding $i$, using a third
+      neighbor). Since $\deg_{H[J]}(y)\le 4$, $y$ has exactly one $H$-neighbor
+      $u\in A_0$ and three outside $A_0$, all three appearing on
+      zero-origin pentagons through $y$. Apply the ordered-edge property
+      to $yu$ to obtain a zero origin (all incoming transfers from zero
+      origins) with pentagon $\Pi''$ through $u$, transferring on the
+      arrow entering $u$, and with inactive pair $D''\ni y$. Both walks
+      from $y$ must serve extensions of $\Pi''$: if $D''=D$, leaving $y$
+      outside $A_0$ cannot reach $A_0$; if $D''\ne D$, then $N_0$ sees only
+      $y$ in $D$ and all three outside $H$-neighbors of $y$ lie in $N_0$
+      (the pairs of outside neighbors of $y$ on zero-origin pentagons
+      through $y$ form a graph on those three vertices without isolates,
+      hence connected, and each such pair lies in one component of
+      $L_J-y$), so leaving $y$ outside $A_0$ traps the walk
+      in $N_0$. Hence both walks from $y$ begin with the edge $yu$.
+      Neither can begin with a suppression (its flanking edge $yu$ would
+      lie on a zero-origin pentagon through $y$ meeting $A_0$,
+      contradicting the Claim), so both extensions target $u$ directly on
+      $\Pi''$, requiring two non-transferring arrows incident with $u$ on
+      $\Pi''$---impossible since the incoming arrow to $u$ already
+      transfers. This contradiction establishes~(2). \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Combining independent component tests}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decomp}(2) for Theorems~\ref{thm:vcover} and~\ref{thm:sparse}]
+Let $J_1,\dots,J_s$ be the connected components of $H[R]$ (each of even
+order with a perfect matching in $H[J_r]$). By Lemma~\ref{lem:midpoint}(2),
+for any finite $F\subset U$, the active output sets $A_{J_r}(F)$ are
+pairwise disjoint across $r=1,\dots,s$ and disjoint from $U+q$: indeed,
+if $t+i=s+j$ with $i\in J_r\cap W_R(t)$ and $j\in J_{r'}\cap W_R(s)$
+($r\ne r'$), then $ij\in E(H)$, contradicting that $J_r,J_{r'}$ are
+distinct components of $H[R]$. Even more strongly, by the one-sided
+midpoint exclusion of Lemma~\ref{lem:midpoint}(2), an inactive exclusive
+output $t+i\in E_{J_r}(F)$ (with $i\in J_r$) cannot collide with any
+active output $s+j\in A_{J_{r'}}(F)$ for $r'\ne r$.
+
+For the weak bound, summing~\eqref{eq:comp-weak} over $r=1,\dots,s$
+gives
+\[
+ \bigl|(F+R)\setminus(U+q)\bigr|
+ \ge \sum_{r=1}^s |A_{J_r}(F)|
+ \ge \sum_{r=1}^s\frac{|J_r|}{2}|F|
+ =\frac{|R|}{2}|F|,
+\]
+and Lemma~\ref{lem:finite}(1) yields $V_\mu(R\cup\{q\})\ge 1+|R|/2=m(R\cup\{q\})$.
+
+For strictness under the strictness hypotheses, repeatedly apply the
+dominated-leaf reduction (Lemma~\ref{lem:leaf}) as long as any
+$a\in R\cup\{q\}$ dominates any $i\in R$: if $a=q$, we are done; if
+$a\in R$, deleting $\{a,i\}$ preserves $H$ perfect on the remainder and
+preserves the hypotheses that give the weak component bounds (an allowed-edge
+vertex cover as in Theorem~\ref{thm:vcover} is first replaced by the sets of
+Theorem~\ref{thm:sparse} that it provides; for the remainder we need only
+the weak bound), giving
+$V_\mu(R\cup\{q\})>V_\mu(R'\cup\{q\})+1\ge m(R'\cup\{q\})+1=m(R\cup\{q\})$
+by the weak bound on $R'\cup\{q\}$ alone. Thus we may assume the
+non-domination hypothesis of Lemma~\ref{lem:patch} holds throughout $R$
+(allowing exclusive patches to use the full ambient set throughout).
+If $R=\emptyset$, then $m(R\cup\{q\})=1$ and strictness was already
+supplied outside $R$ in Theorem~\ref{thm:decomp}(1). Otherwise pick a
+component $J_1$ of $H[R]$ that satisfies a strict-capable criterion; combining~\eqref{eq:comp-strict} on $J_1$
+with~\eqref{eq:comp-weak} on $J_2,\dots,J_s$ (using disjointness of
+$A_{J_1}(F)\cup E_{J_1}(F)$ from $\bigcup_{r\ge 2} A_{J_r}(F)$ and
+$U+q$) gives
+\[
+ \bigl|(F+R)\setminus(U+q)\bigr|
+ \ge \frac{|R|}{2}|F|+c_{J_1}|F\cap \Omega|,
+\]
+and Lemma~\ref{lem:finite}(1) yields $V_\mu(R\cup\{q\})\ge m(R\cup\{q\})+
+c_{J_1}\mu(\Omega)>m(R\cup\{q\})$.
+\end{proof}
+
+\subsection{Polytopes}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polytopes}]
+Let $Z$ be the set of vertices of $P$, so that $I(P)=m(Z)$, put
+$C=Z\setminus\{q\}$, and let $\mu$ be normalized Lebesgue measure on the
+interior of $P$. Then $V_\mu(Z)\le 2^d$, the set $Z$ is in convex position, and
+$\mu$ has full interior support.
+
+(1) No direction illuminates three points of $C$, so $m(C)\le V_\mu(C)$ by
+\cite[Theorem 1.1]{D}. Since $q$ is a vertex, Lemma~\ref{lem:finite}(2) gives
+$V_\mu(C)<V_\mu(Z)\le 2^d$. Hence the integer $m(C)$ is at most $2^d-1$, and one
+more direction illuminates $q$. Thus $I(P)\le m(C)+1\le 2^d$.
+
+(2) Three pairwise compatible points of $C$ would not include $q$, so the
+compatibility graph $G$ of $C$ is triangle-free. If $\{i,j\}$ is a pair supported
+by $q$, then $i,j,q$ are pairwise compatible, and hence $y\in\{i,j\}$. So in every
+connected component $J$ of $H[R]$ all supported pairs share the endpoint $y$, or
+there are none. By Theorem~\ref{thm:vcover}, every component satisfies a
+strict-capable criterion in case~(2) of Theorem~\ref{thm:decomp}. In both cases
+of that theorem we obtain $m(Z)\le V_\mu(Z)$, with strict inequality if $Z$
+contains a compatible pair. Hence $I(P)\le 2^d$, and equality forces the points
+of $Z$ to be pairwise antipodal. Then $m(Z)=|Z|$, so $P$ has exactly $2^d$
+vertices, which are pairwise antipodal, and $P$ is a parallelotope by Danzer and
+Gr\"unbaum \cite[Satz~II]{DG}. Conversely, the $2^d$ vertices of a parallelotope
+are pairwise antipodal, so a parallelotope needs $2^d$ directions.
+\end{proof}
+
+\section{Side partitions}\label{sec:sides}
+
+We now state and prove the third independent component criterion of
+Theorem~\ref{thm:decomp}(2), imposing no restriction on the number of
+even or odd sides and no restriction on the graph of crossings between
+sides.
+
+\begin{theorem}[Side partitions]\label{thm:sides}
+In case~(2) of Theorem~\ref{thm:decomp}, let $J$ be a connected
+component of $H[R]$ (nonempty of even order, with a perfect matching in
+$H[J]$ and $m(R\cup\{q\})=|R|/2+1$). Suppose $J$ admits a partition into
+$k\ge 1$ nonempty disjoint subsets (\emph{sides}) $X_1,\dots,X_k$, with
+a \emph{distinguished subset} $S_X\subseteq X$ on each side $X$, such
+that:
+\begin{enumerate}
+\item every edge of $H[J]$ between distinct sides joins distinguished
+      vertices;
+\item every supported pair of $q$ inside $J$ lies within $S_X$ for some
+      side $X$;
+\item for every side $X$, the connected components of $H[X\setminus S_X]$
+      (\emph{local components} of $X$) include exactly $|S_X|-1$ of odd
+      order if $|X|$ is odd, and exactly $|S_X|$ of odd order if $|X|$
+      is even.
+\end{enumerate}
+Then $J$ satisfies both the weak and strict component bounds
+\eqref{eq:comp-weak} and~\eqref{eq:comp-strict} (hence the
+strict-capable criterion of Theorem~\ref{thm:decomp}(2)). Moreover, the
+partition hypotheses persist under the dominated-leaf pair deletion of
+Lemma~\ref{lem:leaf}(2).
+\end{theorem}
+
+\subsection{Short partners, eligibility, double targets, and affine squares}
+
+We gather four elementary geometric facts used throughout the proof of
+Theorem~\ref{thm:sides}. All compatibility, triangle-freeness, and
+short-partner relations are taken in the full compatibility graph $G$
+on $C$, even when testing a single component $J$ of $H[R]$.
+
+A label $j\in C\setminus\{i\}$ is a \emph{short partner} of $i\in C$ if
+$2(i-j)\in U-U$.
+
+\begin{lemma}[Short partners, double targets, and affine squares]\label{lem:geom-sides}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Short pairs form a matching.} Each $i\in C$ has at most
+      one short partner in $C$. Every reciprocal $2$-cycle
+      $i\leftrightarrow j$ in $D_F(t)$ is a short pair.
+\item \textbf{Unique double target across inputs.} Suppose at some
+      $t\in F$, an inactive label $y\in I_J(t)$ supplies both a start
+      extension (targeting $a$) and an end extension (targeting $b$) to
+      a directed cycle $O$ in $D_F(t)$. If $a,b$ are nonadjacent and
+      separated by two arrows on one side of $O$ (in particular,
+      whenever $O$ is a pentagon), then $a=b$. Moreover, whenever $a=b$,
+      for every $G$-neighbor $z\ne a$ of $y$ and every normalized affine
+      functional $f$ on $K$ with $f(a)=1$ and $f(z)=0$, we have
+      $f(y)>1/2$. Consequently:
+      \begin{itemize}
+      \item $y$ has the same double target $a$ across all inputs $t$
+            and all pentagons where $y$ serves twice;
+      \item any short partner of $y$ in $C$ must equal $a$;
+      \item at any other input $u\in F$ where $a$ has an endpoint role
+            (for example, $a$ is a suppressed flank), $y$ cannot belong
+            to a reciprocal $2$-cycle in $D_F(u)$.
+      \end{itemize}
+\item \textbf{Affine square exclusion.} At a fixed input $t\in F$,
+      there cannot exist two charged $2$-vertex paths whose originating
+      segments are $s_1\to u_1\to s_2$ (charging $s_1\to u_1$, arriving
+      as $u_1\to s_1$) and $s_1\to u_2\to s_2$ (charging $u_2\to s_2$,
+      arriving as $s_2\to u_2$) with $u_1\ne u_2$ and $s_1\ne s_2$.
+\item \textbf{Converse crossing-upgrade bound.} Suppose $m\ge 1$
+      charged $2$-vertex paths at $t\in F$ each have two nonadjacent
+      suppressed flanks (one start role and one end role), and all but
+      at most one of their $2m$ flanks lie on the endpoints of those
+      very $m$ charged pairs. Then $m\ge 4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $2(j-i)=u_1-u_2$ and $2(k-i)=u_3-u_4$ with $u_r\in U$, then
+$w=(u_2+u_4)/2\in U$ satisfies $w+(j-i)=(u_1+u_4)/2\in U$ and
+$w+(k-i)=(u_2+u_3)/2\in U$, so $w-i$ illuminates $i,j,k$ simultaneously,
+forming a triangle in $G$, contradiction. For a reciprocal $2$-cycle
+$i\leftrightarrow j$ at $t$, both $t+i-j\in U$ and $t+j-i\in U$, so
+subtracting gives $2(i-j)\in U-U$.
+
+(2) Write $\tau=f(t)$ and label values for $f(\cdot)$. If $a\ne b$ are
+separated by two arrows on one side of $O$, then $a,b$ share the
+$G$-neighbor $y$ and are antipodal; take normalized $f$ with $f(a)=1$
+and $f(b)=0$. Either $a\to v\to b$ or $b\to v\to a$ occurs on $O$. By
+Lemma~\ref{lem:roles}(1), the start extension at $a$ gives
+$\tau+y>1+l(1-f(\text{succ}(a)))$ and the end extension at $b$ gives
+$t+l'(b-\text{pred}(b))+b-y\in U$, i.e.\ $\tau-y>l'(f(\text{pred}(b))-0)$.
+In $a\to v\to b$, $\text{succ}(a)=\text{pred}(b)=v$, giving
+$\tau+y>1+(1-v)$ and $\tau-y>v$, whence $2\tau>2$, impossible since
+$\tau\in(0,1)$. In $b\to v\to a$, $t+v-b\in U$ and $t+a-v\in U$ give
+$\tau+v<1$ and $\tau<v$, whence $2\tau<1$, while the extensions give
+$\tau+y>1$ and $\tau>y$, whence $2\tau>1$, contradiction. Thus $a=b$.
+
+Now when $a=b$, for any $G$-neighbor $z\ne a$ of $y$, $a$ and $z$ are
+antipodal; take normalized $f$ with $f(a)=1$ and $f(z)=0$, and let
+$\ell_f$ denote the linear part of $f$. The start extension at $a$ gives
+$\tau+y>1$, and the end extension at $a$ gives $t-y$ lighting $a$, hence
+$f(a)+\varepsilon(\tau-y)<1$, i.e.\ $\tau<y$. Adding gives $2y>1$, so
+$y>1/2$. Applying the same inequality with $1-f$ forbids $z$ from being
+a double target of $y$ at any input, and forbids $2(y-z)\in U-U$ (since
+$\ell_f(2(y-z))=2(f(y)-f(z))=2y>1$, whereas $\ell_f(U-U)=(-1,1)$). Finally, if $y$
+lay in a reciprocal pair $y\leftrightarrow w$ at $u$, then $w$ would be
+a short partner of $y$, so $w=a$; yet a vertex in a reciprocal pair has
+no endpoint role, contradicting that $a$ has an endpoint role at $u$.
+
+(3) Since $u_1,u_2$ are distinct $G$-neighbors of $s_1$, they are
+antipodal; choose normalized $f$ with $f(u_1)=1$ and $f(u_2)=0$. At the
+origin $v_1=t+l_1(s_1-u_1)$ ($l_1\ge 1$), $u_1\to s_2$ gives
+$v_1+s_2-u_1\in U$, so $f(t)+l_1(f(s_1)-1)+f(s_2)-1>0$, whence
+$f(t)>2-f(s_1)-f(s_2)$. At the origin $v_2=t+l_2(u_2-s_2)$ ($l_2\ge 1$),
+$s_1\to u_2$ gives $v_2+u_2-s_1\in U$, so $f(t)-l_2 f(s_2)-f(s_1)>0$,
+whence $f(t)>f(s_1)+f(s_2)$. Adding gives $2f(t)>2$, contradicting
+$f(t)<1$.
+
+(4) Each of the $m$ pairs requires one start flank and one end flank.
+Since at most one of the $2m$ flanks lies off the $m$ pairs, at least
+one role type (say start) uses only the $m$ start endpoints of those
+$m$ pairs. No pair can supply its own flank, so this defines a
+derangement of the $m$ start endpoints along $H$-edges. This excludes
+$m=1$, and also $m=3$ (a $3$-cycle along $H$-edges is a triangle in
+$G$). If $m=2$, each pair uses the other's start endpoint; its end
+flank cannot be its own end endpoint and cannot be the other's end
+endpoint (since the two flanks of each pair are nonadjacent, whereas
+each pair is an $H$-edge), requiring two exceptions outside the $m$
+pairs, contradiction. Thus $m\ge 4$.
+\end{proof}
+
+Define a local component $E$ on a side $X$ to be \emph{eligible} if $E$
+has odd order and every supported pair in $S_X$ has at least one member
+with a short partner in $C$ lying outside $E$ (in particular, even local
+components are ineligible). Note that eligibility depends only on the
+labels and $K$, and is tested in the original family $C$ (so it persists
+cleanly under restrictions).
+
+\subsection{Selections, payments, and the role-chain budget}
+
+Fix a connected component $J$ of $H[R]$ satisfying the partition
+hypotheses of Theorem~\ref{thm:sides}, and fix a finite $F\subset U$.
+At each $t\in F$, let $D(t)=J\cap I_C(t)$ ($d=|D(t)|\le 2$) and form
+$D_J(t)$ on $W_J(t)=J\setminus D(t)$ as in Section~\ref{sec:components}.
+When $d=0$, select no arrows. When $d=1$, consider every directed cycle
+of $D_J(t)$ of order at least $4$ (odd or even). When $d=2$ with
+$D(t)\subseteq S_X$, consider: (i) every directed odd cycle of $D_J(t)$
+avoiding $S_X$; (ii) every directed even cycle of $D_J(t)$ of order at
+least $4$; and (iii) every arrow on an odd directed path $P$ having
+both a preceding and a following arrow on $P$ and lying either wholly
+inside $X$ or wholly outside $X$.
+
+On each considered cycle or path segment, select an arrow $a\to b$ by
+the following unified rule:
+\begin{itemize}
+\item select every local-local arrow (both ends in the same local
+      component) and every internal distinguished-distinguished arrow
+      (both ends in the same $S_Y$);
+\item select a distinguished-local arrow if the other neighbor (flank)
+      of its local endpoint is distinguished; \emph{in addition}, on a
+      noncrossing odd cycle at $d=1$ having a single distinguished
+      vertex (so all remaining vertices lie in one local component $E$),
+      select both arrows incident to that distinguished vertex if and
+      only if $E$ is eligible;
+\item on cycles and on exterior path segments, select a crossing arrow
+      (joining distinct sides) unless both of its flanking vertices are
+      local (no path arrow crossing the cut of $X$ is selected).
+\end{itemize}
+Apply Lemma~\ref{lem:roles} to the selected arrows $\mathcal{S}$. Let
+$g$ count uncharged paths, $p$ odd paths, $L$ selected arrows, and $T$
+transfers sent. Call a sending cycle at $d=2$ ($D=\{y,z\}\subseteq S_X$)
+an \emph{upgrading pentagon} if it is a directed pentagon
+$a,b,c,d,e$ wholly outside $X$ (either five singleton runs on distinct
+odd sides, or a $3$-vertex run of shape distinguished--local--distinguished
+plus two singleton runs on distinct odd sides), transferring on $de$,
+whose other four arrows use direct extensions from $D$ with $y$
+targeting $a$ twice and $z$ targeting $c$ twice (fix all extension
+witnesses before assigning payments). Note that $a,c$ are nonadjacent
+distinguished flanks (sharing $b$); if $de$ crosses sides we call it a
+\emph{crossing upgrade}, and if $de$ is distinguished-local (in the
+$3+1+1$ pentagon with targets $a,c$ on different sides, so one flank is
+distinguished on $de$'s side and the other on another side) we call it a
+\emph{mixed charge}. Both flanks of every crossing upgrade and mixed
+charge lie outside the sender's inactive side $X$. We call $X$ the
+\emph{source} of the charge.
+
+Measure balances in half-units of active outputs (so each charged
+$2$-vertex path holds $1$ half-unit of surplus, i.e.\ $1$ balance
+unit). A \emph{full} transfer sends $+1$ balance unit to the sender and
+leaves $0$ at the recipient; a \emph{half} transfer sends $+1/2$
+balance unit to the sender and leaves $+1/2$ at the recipient:
+\begin{itemize}
+\item \textbf{Full payments ($T_1$):} (a) a local-local arrow inside a
+      local component $E$ on an \emph{odd} cycle, if either $E$ is
+      ineligible or both flanks belong to its side's distinguished set
+      and are nonadjacent in $G$; (b) a distinguished-local arrow on an
+      \emph{odd} cycle whose both flanks belong to that same side's
+      distinguished set and are nonadjacent in $G$ (\emph{ordinary full
+      distinguished-local}); (c) the transferring arrow $de$ of an
+      upgrading pentagon (\emph{crossing upgrade} or \emph{mixed
+      charge}), regardless of whether the double targets $a,c$ are
+      compatible with $q$.
+\item \textbf{Half payments:} every other selected transfer---including
+      all added path arrows, all even-cycle arrows, all internal
+      distinguished-distinguished arrows, all non-upgraded crossings,
+      any odd-cycle distinguished-local arrow whose two same-side
+      distinguished flanks are adjacent in $G$, and the two exceptional
+      single-distinguished $d=1$ arrows.
+\end{itemize}
+Let $I$ count half-paying transfers arriving at $t$. The balance in
+half-units is
+\begin{equation}\label{eq:sides-bal}
+ \Delta=g-d+\frac{T+T_1+I}{2},\qquad T\ge L-2(d+g),
+\end{equation}
+and the sum of $\Delta$ over $F$ equals $2(|A_J(F)|-\frac{|J|}{2}|F|)$. No
+inactive outputs are used in the weak count~\eqref{eq:comp-weak}.
+
+Notice two structural properties of the full-payment list:
+(i) at $I=0$, there is no charged pair internal to any distinguished
+set, and every charged pair touching a distinguished vertex has both
+flanks distinguished (so any role chain starting at a local role remains
+in its own local component); (ii) at any input with $d=2$, $D\subseteq S_X$,
+viewing the local components of $X$ and the whole exterior of $X$ as the
+\emph{groups} outside $S_X$, there are $|S_X|$ odd groups when $|X|$ is
+odd (since $|J|$ is even, the exterior of $X$ is odd iff $X$ is odd)
+and $|S_X|$ odd groups when $|X|$ is even (the $|S_X|$ local odd
+components of $X$, with the exterior even). Thus for every matching of
+$W_J(t)$ leaving $e$ outside $S_X$ and $a$ inside $S_X$ unmatched,
+\begin{equation}\label{eq:sides-group}
+ e-a\ge 2,\qquad p+M_0\ge 2+M_1,
+\end{equation}
+where $M_0,M_1$ count odd cycles avoiding and meeting $S_X$. Equality in
+$e-a=2$ with $a=0$ forces every vertex of $S_X\setminus D$ to match into
+a distinct odd group, leaving two unmatched odd groups (in general there
+are at least $2+a$ unmatched odd groups). As in Section~\ref{sec:components}, we call a
+matching with $e=2$ and $a=0$ \emph{tight}. The matchings used below contain every
+charged pair and alternate along the remaining directed paths and cycles, or
+along a path made of two directed paths whose initial vertices are joined by an $H$-edge, so
+that one endpoint of each odd path and one vertex of each odd cycle stay
+unmatched, and we may choose which endpoint and which vertex.
+
+\begin{lemma}[Run counts and local confinement]\label{lem:runs}
+\begin{enumerate}
+\item \textbf{Minimum selections.} Every considered odd cycle retains at
+      least $3$ arrows, and every considered even cycle of order at
+      least $4$ retains at least $2$ arrows. On a noncrossing odd cycle
+      in a side $Y$ meeting $S_Y$ such that exposing any vertex of
+      $O\cap S_Y$ forces all remaining vertices of $S_Y$ to match into
+      distinct local odd components of $Y$ (or the exterior, when an
+      inactive local vertex sits on $Y$), the cycle has a \emph{unique
+      even gap} of local vertices between consecutive distinguished
+      vertices (all other gaps are odd, and each odd gap uses one
+      outward match of its local component). On a crossing odd cycle $O$
+      such that on each visited side $Y$, exposing any vertex of
+      $O\cap S_Y$ leaves no local vertex of $Y$ exposed or inactive and
+      forces all remaining vertices of $S_Y$ to match locally, every
+      visited side is odd and is visited in a single odd-length run,
+      every gap within a run is odd, and $O$ retains at least $5$ arrows
+      (with equality only for five singleton runs, or three runs of
+      which exactly one is nonsingleton and has $2$ retained internal
+      arrows).
+\item \textbf{Alternating paths and even cycles in $X$.} Suppose $d=2$,
+      $D\subseteq S_X$, $g=1$, $p=M_0=1$, $M_1=0$ (one odd path $P$ and
+      one avoiding odd cycle $O$). Whenever $O$ lies outside $X$, or a
+      charged crossing touches $X$, both endpoints of $P$ are local in
+      $X$, neither $P$ nor any even cycle crosses the cut of $X$, and if
+      $P$ has $k\ge 1$ distinguished vertices then $P$ contributes at
+      least $2(k-1)$ selected arrows. Moreover, whenever no even cycle
+      crosses the cut of $X$ in this tight case (in particular whenever
+      no matching edge crosses out of $X$), every even cycle of order
+      $\ge 4$ in $X$ with $j\ge 1$ distinguished vertices contributes at
+      least $2j$ selected arrows (and at least $4$ if $j=0$ or $j\ge 2$),
+      while for $j=1$ its local vertices lie in one local component $N$
+      whose unique outward match lies on that even cycle.
+\item \textbf{Chain confinement.} In any tight matching keeping all
+      charged pairs matched (including when two uncharged starts are
+      joined into a single odd path $P'$), at $I=0$ the two endpoint
+      chains of the odd path stay outside $S_X$ and miss the unmatched
+      group of $O$. The same holds at $I=1$ when $O$ lies outside $X$
+      (both $P$ chains stay in $X$). Furthermore, when $O$ is local in
+      an unmatched odd component $E$ of $X$ and no matching edge crosses
+      out of $X$ (more generally, whenever no charged crossing touches
+      $X$), for \emph{arbitrary} $I\ge 0$ neither endpoint chain of an
+      odd path whose endpoints lie outside $S_X\cup E$ can reach $E$;
+      and in the one-uncharged-path setting of~(2) with $g=1$,
+      $p=M_0=1$, $M_1=0$, $d=2$, $D\subseteq S_X$, $I=1$, $T=0$, and $O$
+      local in $E$, even a charged crossing touching $X$ cannot allow a
+      chain from $P$ to reach $E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For general minimum selections on a noncrossing cycle $O$ with $k$
+distinguished vertices: if $k=0$, all $|O|$ arrows are selected ($\ge 5$
+if odd, $\ge 4$ if even); if $k=1$, all $|O|-2$ local-local arrows are
+selected ($\ge 3$ if odd, $\ge 2$ if even); if $k\ge 2$, every gap of
+length $0,1,2,\ge 3$ retains at least $1,2,1,\ge 2$ arrows, giving at
+least $k\ge 2$ selections (and if $O$ is odd with $k=2$, not both gaps
+can be even since $2+\text{even}+\text{even}$ is even, so at least one
+gap is odd, giving $\ge 2+1=3$). On a crossing cycle with $k\ge 2$ runs
+of which $n$ are nonsingleton: every nonsingleton run retains at least
+$1$ internal arrow (at least $2$ if odd of length $\ge 3$), and every
+crossing incident to a singleton run is selected, giving at least $2$
+for even cycles of order $\ge 4$ and at least $3$ for odd cycles (for an
+odd cycle: if $n=0$, $k\ge 5$ by triangle-freeness; if $0<n<k$, at least
+$(k-n+1)+n=k+1\ge 3$; if $n=k\ge 2$, either $k\ge 3$ or $k=2$ with one
+odd run of length $\ge 3$, giving $\ge 2+1=3$).
+
+With the exposure property on a noncrossing odd cycle $O$ in $Y$ meeting
+$S_Y$ ($k\ge 2$): the number of even gaps is odd by parity; each even
+gap must pair internally (otherwise two distinguished vertices match
+together or into the same local component), so exposing the
+distinguished vertex just before an even gap forces every subsequent
+distinguished vertex to match forward across an odd gap, precluding a
+second even gap. On a crossing odd cycle $O$ with the exposure property
+on every visited side: first, each visited side $Y$ is visited in a
+\emph{single run}. Otherwise $O$ would enter $Y$ at two distinct
+entrance heads $u_1,u_2\in S_Y$; since $|O|$ is odd, one of the two
+directed arcs of $O$ between $u_1$ and $u_2$ has even length, and
+exposing its initial head forces the alternating matching along $O$ to
+match the crossing edge entering the other head, contradicting that all
+remaining vertices of $S_Y$ match locally. Next, each visited side $Y$
+is odd (its $|S_Y|-1$ local odd components need distinct local matches
+when one vertex of $O\cap S_Y$ is exposed) and its sole run has odd
+length with odd internal gaps (an even gap pairs internally, giving
+conflicting prefix parities when exposing before vs.\ after the gap).
+Letting $k\ge 3$ (odd) be the number of runs and $n$ the number of
+nonsingleton runs: if $n=0$, $k\ge 5$ (since $k=3$ would be a triangle
+in $G$), giving $k\ge 5$ selections; if $0<n<k$, at least $k-n+1$
+crossings touch a singleton plus $2n$ internal arrows give at least
+$k+n+1\ge 5$ (equality only at $k=3, n=1$ with $2$ internal arrows); if
+$n=k\ge 3$, $2k\ge 6$.
+
+(2) Switching the exposed endpoint of $P$ uses every edge of $P$, and
+switching alternating matchings on an even cycle uses every edge of that
+cycle. When $O$ lies outside $X$, exposing a vertex of $O$ leaves the
+exterior unmatched, so no matching edge crosses out of $X$, forcing both
+endpoints of $P$ to be local in $X$ and preventing $P$ or any even cycle
+from crossing out of $X$. When a charged crossing touches $X$, that
+charged crossing already uses the sole matched crossing out of $X$,
+again forcing both endpoints of $P$ to be local in $X$ and preventing
+$P$ or any even cycle from crossing out of $X$. Every distinguished
+vertex on $P$ has even index (else it could be exposed in $S_X$ together
+with $O$), so gaps between consecutive distinguished vertices on $P$ are
+odd, each contributing at least $2$ selected arrows on $P$ (for a
+singleton gap, both boundary arrows are internal to $P$ and selected;
+for length $\ge 3$, at least $2$ internal local-local arrows are
+selected), giving at least $2(k-1)$. Similarly, whenever no even cycle
+crosses the cut of $X$, on an even cycle of order $\ge 4$ in $X$ every
+gap between distinguished vertices is odd when $j\ge 2$ (giving at least
+$2j\ge 4$); for $j=0$ all $\ge 4$ arrows are selected; for $j=1$ its
+$\ge 3$ local vertices lie in one local component $N$ matched outward on
+that cycle and retain at least $2$ local-local arrows.
+
+(3) At $I=0$, every full charge touching a distinguished vertex has both
+flanks distinguished, so a chain starting in an unmatched group stays in
+its group and outward-matched groups, never entering $S_X$ or the
+unmatched group of $O$ (this uses only tightness of the matching keeping
+all charged pairs matched, hence applies equally to a joined path $P'$).
+At $I=1$ with $O$ outside $X$, no matched crossing touches $X$, and any
+distinguished-local pair in $X$ with a local flank beyond its local
+endpoint arose from a single-distinguished noncrossing cycle whose local
+component $N$ is matched outward by that fixed charge (with both flanks
+in $N$, no crossing flank). As in the next paragraph, $N$ cannot contain
+either exposed endpoint of $P$ and no step from another local component
+enters $N$ or $S_X$, so $P$'s chains cannot access such a charge and
+stay in $X$.
+
+Next, suppose $O$ is local in an unmatched local odd component $E$ of
+$X$ and no charged crossing touches $X$ (arbitrary $I\ge 0$). Let
+$\mathcal{N}_{\text{single}}$ be the family of all outward-matched local
+odd components $N$ of $X$ whose unique outward match $uv$ ($u\in S_X,
+v\in N$) is a single-distinguished $d=1$ charge (hence both flanks of
+$uv$ lie in $N$). Put $U_{\text{in}}=S_X\cup E\cup
+\bigcup_{N\in\mathcal{N}_{\text{single}}} N$. Neither endpoint of $P$
+can lie in any $N\in\mathcal{N}_{\text{single}}$ (because $uv$ is a
+fixed charged pair kept matched when exposing either endpoint of $P$,
+giving odd parity $|N|-2$). Moreover, no step of $\phi_t$ can map a role
+outside $U_{\text{in}}$ into $U_{\text{in}}$: there is no charged pair
+internal to $S_X$ or crossing the cut of $X$; any charged pair wholly
+inside $E$ or $N\in\mathcal{N}_{\text{single}}$ has both flanks inside
+$U_{\text{in}}$; each $uv$ ($u\in S_X, v\in N\in
+\mathcal{N}_{\text{single}}$) has both flanks in $N\subseteq
+U_{\text{in}}$; and any other charged pair $u'v'$ ($u'\in S_X, v'\in
+N'\notin\mathcal{N}_{\text{single}}$) has its flank at $v'$ in
+$S_X\subseteq U_{\text{in}}$ (by selection), so only its flank at $u'$
+can lie outside $U_{\text{in}}$, mapping to $v'\in N'\notin
+U_{\text{in}}$. Thus any chain starting outside $U_{\text{in}}$ (in
+particular from any endpoint of $P$ outside $S_X\cup E$) never enters
+$U_{\text{in}}\supseteq E$.
+
+Finally, in the setting of~(2) with $g=1$, $p=M_0=1$, $M_1=0$, $d=2$,
+$D\subseteq S_X$, $I=1$, $T=0$, $O$ local in $E\subseteq X$, and a
+charged crossing touching $X$: for a first escape from a local endpoint
+of $P$ into $E$, the unique charged crossing would have to be used both
+ways---first entering the matched exterior via a local flank in $X$ and
+later returning from an exterior flank (otherwise the
+$\mathcal{N}_{\text{single}}$ argument above blocks escape). A full
+crossing has no local flank, so the incoming local flank consumes the
+sole half arrival and, by selection, the crossing must have a
+distinguished exterior flank $v$ outside $X$. Because $g=1, I=1, T=0$
+and $d=2$, we have $L\le 6$ with $\ge 5$ on $O$, so all other cycles are
+reciprocal and $P$ has $\le 1$ distinguished vertex. Let $h,r,m$ count
+full ordinary distinguished-local, mixed, and crossing-upgrade charges across all
+sides. Total distinguished roles are $4+2+h+r+2m$ (from $D$, the half
+crossing, and the full charges); consumed/required separately are
+$2h+2r+2m$ (full-charge flanks), $1$ (exterior flank $v$), and $5$ (five
+distinct $S_X$ roles for direct extensions or first entries into
+unmatched $E$), exhausting the entire free distinguished capacity. These three groups of
+roles are disjoint, since every used or suppressed role has a single target
+(Lemma~\ref{lem:roles}(3)): the five roles lie in $S_X$ and have their targets
+in $E$, the flanks of the full charges have their targets on the $h+r+m$ full
+charges, whose endpoints lie outside $E$ because $E$ has no outward match, and $v$ lies outside $X$ with its
+target on the half crossing, which is not a full charge. Hence
+$6+2h+2r+2m\le 6+h+r+2m$, whence $h=r=0$. Every side outside $X$ then
+has at most $1$ distinguished vertex off reciprocal pairs, so all $m$
+crossing upgrades have source $X$ (by Lemma~\ref{lem:geom-sides}(2)),
+with all $2m$ flanks on charged vertices outside $X$. Since $X$ has at
+most $4$ distinguished vertices off reciprocal pairs ($D$, $\le 1$ on
+$P$, and the half-crossing endpoint), target uniqueness gives $m\le 2$.
+Yet all but at most $1$ of the $2m$ flanks (the exterior endpoint of the
+half crossing) must lie on the $m$ crossing upgrades themselves, so
+Lemma~\ref{lem:geom-sides}(4) forces $m=0$. Then $v$ can only be the
+exterior endpoint of its own half crossing, impossible.
+\end{proof}
+
+\subsection{Proof of the weak component bound}
+
+\begin{proof}[Proof of~\eqref{eq:comp-weak} in Theorem~\ref{thm:sides}]
+We prove that every input $t\in F$ has nonnegative balance $\Delta\ge 0$.
+Summing over $F$ yields~\eqref{eq:comp-weak}. Let $h,r,m$ count full
+ordinary distinguished-local, mixed, and crossing-upgrade charges
+arriving at $t$ across all sides (with side subscripts $h_Y,r_Y$ as
+needed). Notice that at $I=0$, every side $Y$ that is fully matched (no
+inactive label, no uncharged endpoint, no exposed vertex) has no
+internal matched pair in $S_Y$ and at most $1$ matched crossing; if $Y$
+has a distinguished cycle vertex exposed with all remaining vertices of
+$S_Y$ matched locally, it has no matched crossing and no internal
+matched pair in $S_Y$.
+
+\emph{Case 1: $d=0$.} Automatic ($\Delta\ge 0$).
+
+\emph{Case 2: $d=1$ (inactive label $x$ on side $X$).}
+Only $g=0$ can lose; a loss requires $L=3$, $T=1$, $T_1=0$, $I=0$, with
+one odd cycle $O$ and only reciprocal pairs and charged pairs off $O$
+(by Lemma~\ref{lem:runs}(1)).
+\begin{itemize}
+\item \emph{$O$ visits $X$:} $O$ meets $S_X$ (else $L\ge 5$). Expose a
+      distinguished vertex of $O$ in $X$; then $x$ is local in an
+      unmatched odd component $E$ of $X$, every other side is fully
+      matched, and no internal pair in any distinguished set is matched.
+      All distinguished roles lie on the $h+r+m$ full charges, so
+      $2h+2r+2m\le h+r+2m\implies h=r=0$. Both chains from $x$ stay in
+      $E$. By Lemma~\ref{lem:runs}(1), if $O$ crosses, every outside
+      run is odd and must be a singleton (a longer run needs $\ge 2$
+      transfers), and $L=3$ forces a single outside vertex $u$; if $O$
+      is noncrossing in $X$, every odd gap has length $1$ (a longer one, as in
+      a $7$-cycle with gaps $2$ and $3$, has at least two local-local arrows in an
+      outward-matched component, which the chains of $x$ cannot reach, and
+      this forces $2$ transfers), the unique even gap cannot have length $0$
+      (else all edges are selected), and if $O$ has only $1$ distinguished vertex (so all
+      its remaining vertices lie in a single local component $N$, not
+      necessarily $E$), then $N$ ineligible makes its transferring
+      local-local edge pay full while $N$ eligible gives $L\ge 5$. Thus
+      in both cases $O$ is a pentagon $r_0,e,f,s,u$ with $r_0,s\in S_X$,
+      $e,f$ local, and $u$ outside $E\cup S_X$. Only $ef$ can pay full
+      (flanks $r_0,s$ share $u$ and are nonadjacent), so for a loss $ef$
+      extends, putting $e,f\in E$. Every side outside $X$ has at most
+      $1$ distinguished vertex off reciprocal pairs (expose $u$ if
+      $u\notin X$), so by Lemma~\ref{lem:geom-sides}(2) no crossing
+      upgrade has source outside $X$ and hence none touches $X$. Every
+      vertex of $S_X\setminus\{r_0,s\}$ is thus in a reciprocal pair
+      with a partner outside $E$; since $r_0,s$ are nonadjacent, $E$ is
+      eligible. With no distinguished roles in $X$ and $I=0$, no charge
+      internal to $E$ is possible, so both extensions come directly from
+      $x$. Since $x\in E$ cannot see $u\notin E\cup S_X$, in
+      $r_0\to e\to f\to s\to u\to r_0$ if $s\to u$ transfers then
+      $u\to r_0$ uses $\operatorname{end}(x)$ at $r_0$ and $e\to f$
+      uses $\operatorname{start}(x)$ at $e$ (triangle $xr_0e$), and if
+      $u\to r_0$ transfers then $s\to u$ uses $\operatorname{start}(x)$
+      at $s$ and $e\to f$ uses $\operatorname{end}(x)$ at $f$ (triangle
+      $xfs$), impossible (symmetrically in reverse orientation).
+\item \emph{$O$ misses $X$:} By Lemma~\ref{lem:runs}(1), $O$ cannot
+      cross ($L\ge 5$) and must lie in a side $Y\ne X$ meeting $S_Y$.
+      Expose an $S_Y$ vertex of $O$. Outside the $h+r+2m$ roles on full
+      charges, at most $2$ distinguished roles can exist (in $X$, if
+      $x\in S_X$), so $2h+2r+2m\le h+r+2m+2\implies h+r\le 2$. On $Y$,
+      all distinguished roles belong to the $h_Y+r_Y$ charges, so
+      $2h_Y+r_Y\le h_Y+r_Y\implies h_Y=0$, and the same-side flanks
+      beyond local endpoints permute the $r_Y$ roles of $S_Y$ switching
+      start/end types with no $2$-cycle by Lemma~\ref{lem:geom-sides}(3),
+      forcing $r_Y=0$ or $r_Y\ge 4$. Since $r_Y\le 2$, $r_Y=0$. Thus
+      $Y$ has no distinguished roles, no chain enters $Y$, and every
+      internal local arrow in a long gap transfers: $L=3$ forces a
+      length-$2$ gap with $2$ distinguished vertices (whose transfer
+      pays full since the two flanks share the singleton of the other
+      gap) or a single-distinguished cycle with $N$ ineligible (paying
+      full), contradiction.
+\end{itemize}
+
+\emph{Case 3: $d=2$ ($D\subseteq S_X$), $I=0$.}
+Only $g\le 1$ can lose ($\Delta=g-2+(T+T_1)/2<0$). By~\eqref{eq:sides-group}
+and Lemma~\ref{lem:runs}(1), $M_0\ge 2$ gives $L\ge 8$ (when $M_0=2$ and
+$g\le 1$, parity leaves $(p,M_1)=(0,0)$ or $(1,1)$; exposing on $S_X$
+for $M_1$ gives equality in $e-a=2$ in both cases, so two avoiding odd
+cycles cannot both expose in the sole exterior group, forcing at least
+one to be local in $X$ and giving $5+3=8$), hence $T\ge 4$ ($g=0$) or
+$T\ge 2$ ($g=1$), giving $\Delta\ge 0$. Thus $p=g=M_0=1$, $M_1=0$, $T\le 1$,
+and $T_1=0$: one odd path $P$ and one avoiding odd cycle $O$. By
+Lemma~\ref{lem:runs}(3), $P$'s chains cannot serve $O$, so $O$ gets at
+most $4$ extensions. Since $I=0$, there is no charged pair internal to
+any distinguished set, and the number of distinguished roles remaining
+after reserving the $2(h+r+m)$ flanks of full charges is
+\begin{equation}\label{eq:dist-budget}
+ 4+\zeta+h+r+2m-2(h+r+m)=4+\zeta-h-r,
+\end{equation}
+where $\zeta\in\{0,1,2\}$ counts distinguished endpoint roles of $P$.
+
+\emph{Subcase 3a: $O$ lies outside $X$.} Here $\zeta=0$ and $P$ stays in $X$
+(Lemma~\ref{lem:runs}(2)).
+\begin{itemize}
+\item If $O$ is wholly local in a component $E$ of a side $Y\ne X$, then
+      $O$ needs $4$ extensions. On $Y$, at least $|S_Y|-2$ other local
+      odd components need outward matches, so $e+k\le 2$ where $e$
+      counts matching edges from $S_Y$ into $E$ and $k$ counts charged
+      crossing endpoints in $S_Y$. Each chain reaching $E$ either
+      crosses one of the $e$ edges (via a full ordinary or mixed charge
+      into $E$, at most $e$ chains) or uses an unconsumed $S_Y$ role (at
+      most $h_Y+r_Y+k-(2h_Y+r_Y)\le k$). Since $e+k\le 2<4$, impossible.
+\item Otherwise $O$ crosses or meets $S_Y$ ($Y\ne X$). Expose a
+      distinguished vertex of $O$ on each visited side $Y$; all
+      remaining distinguished vertices of $Y$ match locally, so on $Y$
+      we have $2h_Y+r_Y\le h_Y+r_Y\implies h_Y=0$ and $r_Y\in\{0,\ge 4\}$
+      by Lemma~\ref{lem:geom-sides}(3). If $r_Y\ge 4$ on some visited
+      side $Y$, then~\eqref{eq:dist-budget} forces $h=0$ and $r=r_Y=4$:
+      every distinguished role is consumed, and all $4$ chains from $D$
+      exit through the $4$ mixed charges into local components of $Y$
+      and stay there. Hence neither $D$ nor $P$ can serve any even
+      cycle of order $\ge 4$ outside $X\cup Y$ (costs $\ge 2$, $T\le 1$)
+      or inside $X$ (by Lemma~\ref{lem:runs}(2), for $j=1$ its local
+      component $N$ has its outward match on that cycle so $P$'s chains
+      cannot reach $N$; for $j=0$ or $j\ge 2$ it costs $\ge 4$ while
+      $P$ has $2$ chains). On $P$, $2(k-1)\le 2+T\le 3$ gives at most
+      $2$ distinguished vertices, so $X$ has at most $4$ distinguished
+      vertices off reciprocal pairs. Every intermediate side has at
+      most $1$. On any visited side $X'\ne Y$ (when $O$ crosses), $O$
+      has $5$ selections ($L(O)\le 4+T=5$), so by Lemma~\ref{lem:runs}(1)
+      either $O$ has $5$ singletons (with only one singleton on each
+      visited side, since each visited side is visited in a single run)
+      or $3$ runs with at most one nonsingleton
+      (whose two distinguished vertices share a local neighbor and are
+      nonadjacent, or a length-$3$ local gap whose $2$ local-local
+      arrows cannot extend outside $Y$). Thus no visited side $\ne Y$
+      contains a supported pair off reciprocal pairs, forcing all $4$
+      mixed charges on $Y$ to have source $X$. Their $8$ flanks lie on
+      $8$ distinct charged vertices outside $X$, requiring $8$ distinct
+      originating labels in $X$ by Lemma~\ref{lem:geom-sides}(2),
+      contradicting $\le 4$.
+
+      Hence $r_Y=h_Y=0$ on every visited side $Y$: no chain enters any
+      visited side, so every internal local-local arrow in a long gap
+      transfers. On a noncrossing $O$ in $Y$ with $k$ distinguished
+      vertices: $k=1$ forces all $\ge 3$ local-local
+      arrows to transfer ($T\ge 3$); $k=2$ with a length-$2$ gap has its local-local transfer
+      pay full (flanks share the singleton of the other gap), while
+      $k=2$ with a length-$0$ gap has $\ge 3$ local vertices in the odd
+      gap (at least $2$ local-local transfers); thus in every remaining
+      case $O$ requires $4$ extensions from outside visited sides
+      ($T=1$, $L(O)=5$). By~\eqref{eq:dist-budget}, $h=r=0$. As above,
+      no even cycle of order $\ge 4$ exists outside $X$ (neither $P$ nor
+      $D$ can serve it) or inside $X$ (for $j=1$ its local component $N$
+      is unreachable from $P$ and $D$ is committed to $O$; for $j\ne 1$
+      it costs $\ge 4$ while $L\le 7$ with $5$ on $O$), and $P$ has at
+      most $2$ distinguished vertices. Thus every exterior side contains
+      no supported pair off reciprocal pairs, except possibly a
+      noncrossing $O$'s side $Y$ with $k=3$ distinguished vertices
+      (having at most $1$ supported pair, since two of the three pairs
+      share local neighbors). Hence at most $2$ crossing upgrades can
+      come from $X$ ($\le 4$ labels) and at most $1$ from $Y$ (unique
+      supported pair, and at least one flank lies on a charged vertex
+      outside $X$), giving $m\le 3$. Moreover at most $1$ flank of
+      these $m$ crossing upgrades can lie outside those $m$ pairs
+      (namely in $X$ from $Y$'s upgrade), so Lemma~\ref{lem:geom-sides}(4)
+      forces $m=0$.
+
+      Thus all $4$ extensions come directly from $D=\{y,z\}$.
+      \begin{itemize}
+      \item If $O$ is a noncrossing pentagon $a\to b\to c\to d\to e\to a$
+            in $Y$ with $d\to e$ transferring, Lemma~\ref{lem:geom-sides}(2)
+            forces $y,z$ to target $a$ and $c$ twice apiece (to cover
+            all four extending arrows $e\to a, a\to b, b\to c, c\to d$),
+            so $a,c\in S_Y$ are nonadjacent in $G$ (sharing $b$). We
+            cannot have both $d,e\in S_Y$ (else $a,c,d,e\in S_Y$ would
+            create three even gaps of length $0$, violating
+            Lemma~\ref{lem:runs}(1)). Hence at least one of $d,e$ is
+            local in $Y$, so $d\to e$ pays full (either local-local or
+            ordinary full distinguished-local with nonadjacent flanks
+            $a,c$), contradicting $T_1=0$.
+      \item If $O$ is noncrossing in $Y$ with omissions and $L(O)=5$,
+            then $k=3$ and $O$ has length $7$ with one length-$2$ gap
+            (whose local-local arrow transfers) and two singleton gaps
+            forming $d_1-l_1-d_2-l_2-d_3$ ($d_1,d_2,d_3\in S_Y$). The
+            four extending arrows must use the middle vertex $d_2$ twice
+            and the outer vertices $d_1,d_3$ once each. Neither $y$ nor
+            $z$ can target both $d_2$ and an outer vertex (by the
+            two-step exclusion in Lemma~\ref{lem:geom-sides}(2)); nor
+            can one label target both $d_1$ and $d_3$, since $d_1,d_3$
+            are the flanks of the half-paying local-local transfer and
+            hence adjacent in $G$ (else it pays full), contradicting
+            triangle-freeness of $G$.
+      \item If $O$ crosses sides, Lemma~\ref{lem:runs}(1) forces $O$ to
+            be a five-singleton or $3+1+1$ pentagon $a,b,c,d,e$ with $y$
+            targeting $a$ twice and $z$ targeting $c$ twice; hence $de$
+            is an upgrading pentagon (crossing upgrade or mixed charge)
+            and pays full, contradicting $T_1=0$.
+      \end{itemize}
+\end{itemize}
+
+\emph{Subcase 3b: $O$ is local in a component $E$ of $X$.}
+Here $O$ is a pentagon ($L(O)=5$, $T=1, T_1=0, L\le 7$, $E$ eligible).
+Its $4$ extensions need $4$ distinct $S_X$ roles (directly or via a
+first step into $E$ on an internal charge of $E$, since $E$ is
+unmatched outward). By~\eqref{eq:dist-budget}, $h+r\le\zeta$.
+\begin{itemize}
+\item If $\zeta=0$, then $h=r=0$. If a charged crossing touches $X$,
+      Lemma~\ref{lem:runs}(2) keeps $P$ inside $X$ and prevents any even
+      cycle from crossing the cut of $X$; outside $X$, any even cycle of
+      order $\ge 4$ would need at least $2$ extensions (impossible with
+      $P$ local in $X$, $D$ committed to $O$, and $T=1$ on $O$), so
+      every exterior side has at most $1$ distinguished vertex off
+      reciprocal pairs, forcing all crossing upgrades to have source
+      $X$, impossible for one touching $X$. With no charged crossing at $X$, only $D$ has
+      $S_X$ roles; eligibility of $E$ forbids a full internal charge in
+      $E$ with adjacent flanks $D$, so $D$ extends $O$ directly,
+      contradicting eligibility by Lemma~\ref{lem:geom-sides}(2).
+\item If $\zeta\ge 1$, expose a distinguished endpoint of $P$ outside $X$;
+      no matched crossing touches $X$ and no even cycle crosses the cut
+      of $X$. No even cycle of order $\ge 4$ lies in $X$ (if $j=0$ or
+      $j\ge 2$, it costs $\ge 4$ while $L\le 7$ with $5$ on $O$; if
+      $j=1$, its local component $N$ has its outward match on that
+      cycle, unreachable from $P$ or from any mixed charge entering
+      $X$, while all $4$ $D$-chains serve $O$). Counting $S_X$ roles:
+      $4+2h_X+r_X\le 4+h_X+r_X\implies h_X=0$, and all $4$ remaining
+      $S_X$ roles are consumed by $E$ (none left for any crossing
+      upgrade or exterior mixed flank). Also $r_X\ge 1$ (else only $D$
+      has $S_X$ roles, contradicting eligibility as above). The
+      exterior flank of each of the $r_X$ mixed charges in $X$ sends a
+      chain into an outward-matched local component of $X$, leaving at
+      most $2-r_X\le 1$ of $P$'s chains for exterior selections (and
+      $T=1$ is on $O$). Thus no external even cycle of order $\ge 4$ can
+      occur (it would need $\ge 2$ extensions) and at most one selected
+      path arrow has both ends outside $X$.
+
+      Orient $P$ from a distinguished endpoint in $Y_0\ne X$, and let $Y_1$
+      be the side of its other endpoint. Note that $P$ cannot detour
+      through $X$ between exterior endpoints: exposing the initial
+      exterior endpoint of $P$, any first entry into $S_X$ is unmatched,
+      the next edge matches into a local odd component of $X$, and
+      simplicity prevents leaving that component by the unique matched
+      edge already used; repeating forces the final endpoint of $P$ to
+      be local in $X$. In particular, when $Y_1$ is exterior, $P$ avoids
+      $X$ and all intervening crossings along $P$ are exterior. Every
+      exterior side $Y$ other than a possible exterior $Y_1$ with local
+      final endpoint has at most $1$ matched crossing in each
+      alternating matching of $P$ (hence no charged crossing if $P$
+      visits $Y$, a single run of $P$ on $Y$, odd gaps on that run, at
+      most $2$ distinguished vertices on $P$ which must be nonadjacent
+      if $2$, and a singleton run if between two crossings, because any
+      gap of length $\ge 3$ or interior singleton gap costs $\ge 2$
+      exterior selections). Indeed, suppose that $P$ leaves $Y$ and enters it
+      again. If one alternating matching of $P$ contains both the crossing that
+      leaves and the crossing that enters, then $Y$ has two matched crossings.
+      Otherwise the segment of $P$ between them has odd order and contains a
+      run of odd length, which costs two exterior selections or exposes an
+      endpoint on a side that still has a matched crossing. The latter is
+      impossible, since a side with an exposed distinguished vertex has no
+      matched crossing. If $\zeta=1$ and $Y_1$ is exterior (final endpoint
+      local), $Y_1$ has at most $1$ matched crossing exposing the start
+      and at most $2$ exposing the end, giving at most $2$ runs (or $1$
+      with a charged crossing) and at most $4$ distinguished vertices
+      off reciprocal pairs (since $n:=h+r-r_X\le \zeta-r_X=0$, and every gap
+      except possibly an initial zero gap at $Y_0=Y_1$ costs a selection).
+
+      We prove $m=0$. For $\zeta=1$: $r_X=1, n=0$, and first $Y_1\ne X$
+      (otherwise one chain of $P$ stays local in $X$ and the other is needed by
+      the mixed charge, so no exterior arrow is extended and $P$ would have at
+      most $1$ exterior distinguished vertex, in $Y_0$, leaving no exterior source for the mixed charge in
+      $X$); hence $Y_1$ is exterior, $P$ avoids $X$, and only $X$ ($\le 3$:
+      $D$ and $1$ mixed endpoint) and exterior $Y_1$ ($\le 4$) can
+      contain supported pairs off reciprocal pairs, giving $\le 7<8$
+      originating labels, while at most $1$ flank of these $m$ crossing
+      upgrades can lie outside those $m$ pairs (namely the initial
+      distinguished vertex of $P$, since the exterior flank of $X$'s
+      mixed charge may itself be a crossing endpoint), so
+      Lemma~\ref{lem:geom-sides}(4) forces $m=0$. For $\zeta=2$: a source
+      side $X'\ne X$ for the mixed charge in $X$ needs an extra charge
+      ($n=1, r_X=1$) and $2$ distinguished vertices of $P$ in $X'$ (with
+      only $1$, an ordinary charge lacks $2$ flanks and a mixed charge
+      forces its flank to share a local neighbor with its endpoint,
+      excluding adjacency). Thus $P$ is not a singleton, all exterior
+      distinguished roles lie on distinct vertices, and only $X$
+      ($\le 3$) and $X'$ ($\le 3$) can source upgrades. The mixed charge
+      in $X$ already uses $2$ originating labels in $X'$ whose targets
+      (one in $X$, one consumed outside $X$) cannot serve crossing
+      upgrades, leaving at most $1$ label in $X'$. Hence every crossing
+      upgrade comes from $X$ ($m\le 1$). If the extra charge in $X'$ is
+      mixed, it also comes from $X$, using $2$ labels of $X$ and
+      forcing $m=0$. If it is ordinary, it consumes both $P$ endpoints
+      in $X'$ as flanks, leaving only its own endpoint in $X'$ (at most
+      $1$ role) outside a sole crossing upgrade, forcing $m=0$.
+
+      Finally we exclude the mixed charge in $X$. For $\zeta=2$: $X'$ has
+      $2$ distinguished $P$ vertices (sharing a local neighbor); $P$
+      cannot lie wholly in $X'$ (no third side for the exterior flank of
+      $X$'s mixed charge), so $X'$ contains just one endpoint of $P$ and
+      its extra charge must be mixed (only $2$ roles in $S_{X'}$). Both
+      mixed charges (in $X$ and in $X'$) need exterior flanks outside
+      $X\cup X'$, yet only the other endpoint of $P$ remains,
+      impossible. For $\zeta=1$: the source is $Y_1\ne Y_0$ (since the initial
+      vertex of $P$ in $Y_0$ is the sole exterior distinguished role for
+      $X$'s mixed charge). $P$ visits $Y_1$ in a single final run (two
+      runs would have intervening singleton runs whose two bordering
+      crossings are both internal and selected, exceeding $1$ exterior
+      selection). The two adjacent distinguished vertices in $Y_1$ cannot
+      have a length-$1$ gap (triangle-free) or length $\ge 3$ ($2$
+      selections), so they have an even gap ($0$ or $2$, costing $1$
+      selection). Their first vertex must have odd index along $P$
+      (else exposing vertex $1$ pairs the even gap's endpoints together
+      or into one local component), so the prefix before $Y_1$ has
+      positive even length. Since the run in $Y_0$ and every intervening
+      singleton run have odd length, there is at least one intervening
+      singleton run, whose crossing into $Y_1$ is internal and selected,
+      giving a second exterior selection, contradiction.
+\end{itemize}
+
+\emph{Case 4: $d=2$ ($D\subseteq S_X$), $I\ge 1$.}
+Only $g=1, I=1, T=0$ can lose ($L\le 6$, one odd path $P$ and one
+avoiding odd cycle $O$). By Lemma~\ref{lem:runs}(3), $O$ gets at most
+$4$ extensions (all from $D$), so $L(O)\le 4$ forces $O$ to lie wholly
+in a side $Y\ne X$, meet $S_Y$, and have an omitted boundary arrow
+(hence at least one selected local-local arrow, including the $k=1$
+single-distinguished case). Expose an endpoint of $P$ and a
+distinguished vertex of $O$: no matched crossing touches $X$ or $Y$,
+$P$ stays in $X$ with local endpoints, no internal pair in any
+distinguished set is matched, and every other side (\emph{intermediate})
+has at most $1$ matched crossing. By Lemma~\ref{lem:runs}(3), $P$'s
+chains stay in $X$, so no even cycle of order $\ge 4$ exists outside
+$X$ (together with $O$ it would need $\ge 5$ extensions from $D$). By
+Lemma~\ref{lem:runs}(2), $L\le 6$ with $L(O)\ge 3$ leaves at most $3$
+selections in $X$, so $P$ and all even cycles of order $\ge 4$ in $X$ contain at
+most $2$ distinguished vertices in total.
+
+Let $\eta$ be the sole half-paying charge, with $a$ distinguished
+endpoints and $f$ distinguished flanks. Counting distinguished roles
+across all sides gives $4+h+r+2m+a$ roles against $2h+2r+2m+f$
+suppressions, so
+\begin{equation}\label{eq:I1-budget}
+ h+r\le 4+a-f,
+\end{equation}
+and every additional distinguished suppression by an internal
+local-local charge reduces the right-hand side by $1$. In particular
+$h+r\le 5$ (a crossing has $f\ge 1$; a half-paying odd-cycle
+distinguished-local arrow whose two same-side distinguished flanks are
+adjacent in $G$ has $a=1, f=2$,
+giving $h+r\le 3$). Moreover, if $\eta$ is distinguished-local on a side
+$W\ne X$ with $f=0$, then by the selection rule $\eta$ arose at
+$d=1$ on a single-distinguished odd cycle with both local flanks in the
+same eligible local component $E$ as its local endpoint. On $W\ne X$,
+$E$ has no uncharged endpoint or inactive label and has $\eta$ as its
+unique outward match; with $b$ internal charges, $E$ supplies $2b+1$
+local roles against $2b+2$ local flanks ($2$ from $\eta$, $2b$ from the
+internal charges). Thus at least one internal charge of $E$ (which pays
+full since $\eta$ uses $I=1$) must use a distinguished flank; because $E$
+is eligible, it must use two distinguished flanks on $W$, reducing
+\eqref{eq:I1-budget} to $h+r\le 4+1-2=3$ and consuming two extra $S_W$
+roles.
+
+Put $\delta=1$ if $\eta$ is distinguished-local on $Y$ and $\delta=0$
+otherwise. All distinguished roles in $Y$ belong to its $h_Y+r_Y+\delta$
+distinguished-local charges, leaving at most $\delta$ spare $S_Y$ roles
+after the $h_Y+r_Y$ same-side flanks beyond local endpoints. Thus when
+$\delta=1$, $f=0$ on $Y$ is impossible (it needs $2>\delta$ extra $S_Y$
+roles). Every distinguished-local charge on $Y$ therefore has a
+distinguished flank beyond its local endpoint: $h_Y=0$, these flanks
+form the type-switching derangement of Lemma~\ref{lem:geom-sides}(3) on
+$r_Y+\delta$ roles, and at least one charge must exist (to let a chain
+from $D$ enter $Y$ and extend $O$'s local-local arrow), giving
+\begin{equation}\label{eq:rY-bound}
+ r_Y+\delta\ge 4.
+\end{equation}
+Now count possible sources of the $r_Y$ mixed charges on $Y$. Each
+source side is distinct from $Y$, and by Lemma~\ref{lem:geom-sides}(2):
+(i) each charge sourced in $X$ needs $2$ distinct labels of $X$ off
+reciprocal pairs (its flanks lie on charged vertices outside $X$),
+whereas $X$ has at most $4+h_X+r_X+\delta_X$ such labels ($\delta_X=1$
+if $\eta$ is distinguished-local on $X$, else $0$); (ii) any intermediate side $X'$
+not containing a distinguished-local $\eta$ has at most $1$ crossing endpoint plus
+$h_{X'}+r_{X'}$ full distinguished-local endpoints, and if $h_{X'}+r_{X'}\le 1$ it cannot
+contain a supported pair (an ordinary charge lacks $2$ flanks; a mixed
+charge forces its two candidates to share a local neighbor, excluding
+adjacency); (iii) a side $X'\ne X$ with $2$ candidates can supply at
+most $1$ of the $r_Y$ charges (only one of its two unique targets lies
+in $Y$). Checking the three possibilities for $\eta$:
+\begin{enumerate}
+\item $\delta=1$ ($a=1, f\ge 1$): \eqref{eq:I1-budget} and
+      \eqref{eq:rY-bound} give $h+r\le 4$ and $r_Y\ge 3$, leaving at
+      most $1$ other full distinguished-local charge; no intermediate side is a
+      source, while $X$ has at most $5<6$ candidates.
+\item $\eta$ distinguished-local on intermediate $X'$: $h+r\le 4$ (by
+      \eqref{eq:I1-budget} if $f\ge 1$, or $\le 3$ if $f=0$) and
+      $r_Y\ge 4$ force $h=0, r=r_Y=4$; only $X$ ($\le 4$ candidates,
+      $\le 2$ charges) and $X'$ ($\le 2$ candidates, $\le 1$ charge) can
+      be sources, giving $\le 3<4$.
+\item Otherwise ($\delta=0$, $\eta$ not distinguished-local on an intermediate
+      side): $h+r\le 5$ and $r_Y\ge 4$ leave at most $1$ other full
+      distinguished-local charge; no intermediate side is a source, while $X$
+      has at most $4+1+1=6<8$ candidates.
+\end{enumerate}
+Every case contradicts~\eqref{eq:rY-bound}. This proves~\eqref{eq:comp-weak}.
+\end{proof}
+
+\subsection{Proof of strictness and leaf persistence}
+
+\begin{proof}[Proof of~\eqref{eq:comp-strict} and leaf persistence in Theorem~\ref{thm:sides}]
+First, verify persistence of the side partition under deleting a
+dominated leaf pair $\{a,i\}\subset J$ (Lemma~\ref{lem:leaf}(2)): any
+perfect matching of $H[J]$ uses exactly $1$ crossing at each odd side
+and $0$ at each even side (and pairs each local odd component outward to
+a distinct distinguished vertex). Restricting this matching to
+$J\setminus\{a,i\}$ (which retains whole matched pairs since $ai$ is in
+every perfect matching of $G[J]$) keeps all remaining vertices matched:
+each surviving distinguished vertex paired locally retains a distinct
+old local component with odd intersection (itself plus internally
+paired vertices), giving exactly $1$ surviving odd local component per
+such distinguished vertex, while all other surviving intersections pair
+internally. Sides that become empty are omitted, and a component from
+which all vertices are deleted has nothing left to satisfy. Thus every
+remaining side retains $|S'_X|-1$ (if odd) or $|S'_X|$
+(if even) odd local components, and crossings still join distinguished
+vertices. If a former component splits under the deletion, we keep its parts together, and
+Lemma~\ref{lem:leaf} allows us to assume non-domination on $C$
+throughout.
+
+Assume equality (no open patch $\Omega$ gives uniform positive gain in
+\eqref{eq:comp-strict}). If all sides are even, then Theorem~\ref{thm:sparse} applies, with $B$ the
+union of all sets $S_Y$, with the empty set in place of the set $X$ there, and with
+$J_0=H[J]$ if there is a supported pair (then $B\ne\emptyset$), and with
+$J_0=L_J$ and both sets empty if there is none, giving
+\eqref{eq:comp-strict}. Thus $J$ has at least one odd side, and hence at
+least one crossing $H$-edge.
+
+For any finite sample $F\subset U$ (with extension choices fixed
+consistently within $F$ before assigning payments), call an input
+$s\in F$ a \emph{zero origin} if $\Delta(s)=0$ and $T(s)>0$. On any exclusive
+patch $\Omega$ near $i\in J$, bounded multiplicity of gains (every
+positive-balance input has $\Delta\ge 1/2$ and sends at most $|J|$ transfers,
+and no inactive outputs are used off the patch) ensures that unless
+\eqref{eq:comp-strict} holds, there exist a finite sample $F\subset U$
+and an active patch input $t\in F\cap \Omega$ with $\Delta(t)=0$ and every
+arriving charge originating at a zero origin in $F$. All statements
+about possible zero origins below refer to the union over all finite
+samples $F\subset U$.
+
+\emph{Zero-origin structure:} At any zero origin $s$ sending an upgrade
+(crossing upgrade or mixed charge), $d=2$ ($D\subseteq S_{X'}$), $g=1$,
+$T=T_1=1$, $I=0$, $P$ is a unique odd path in $X'$, and $O$ is the
+upgrading pentagon outside $X'$. All $4$ roles of $D$ extend $O$
+directly, so $2(m+h+r)\le 2m+h+r\implies h=r=0$. By Lemma~\ref{lem:runs}(2),
+no even cycle of order $\ge 4$ occurs outside $X'$ or inside $X'$ (the $j=1$ local
+component $N$ is unreachable from $P$'s chains while $D$ is committed
+to $O$), and $P$ has at most $2$ distinguished vertices, each with $2$
+local $H$-neighbors. Every visited side has no supported pair off
+reciprocal pairs, and every intermediate side has at most $1$
+distinguished vertex off reciprocal pairs; hence all incoming crossing
+upgrades have source $X'$, none touches $X'$, and $m\le 2$ with
+Lemma~\ref{lem:geom-sides}(4) forces $m=0$. Thus \emph{at every zero
+origin sending an upgrade, every distinguished vertex off the pentagon
+is either in $D$, on $P$ with two local neighbors, or in a reciprocal
+pair.} Furthermore, by definition of full payments, every ordinary full
+distinguished-local charge has two nonadjacent distinguished flanks on
+its own side, and no full payment occurs on an edge internal to a
+distinguished set.
+
+\emph{Step 1: Obtaining a distinguished vertex with at least three
+distinguished $H$-neighbors.}
+If some five-singleton or mixed upgrading pentagon occurs at some zero
+origin, take a target $i$ of that pentagon on a singleton side (for a
+mixed charge, the target on its singleton side): $i$ has $3$ crossing
+$H$-neighbors on $3$ distinct other sides (its two pentagon neighbors
+and the inactive label targeting it).
+
+Suppose now that no five-singleton or mixed upgrading pentagon occurs at
+any zero origin (so no mixed charge arrives at any patch input with balance $0$
+whose arrivals come from zero origins). We claim that for \emph{every}
+ordered $H$-edge $ij$ between distinguished vertices ($i,j\in\bigcup_Y
+S_Y$), at an active patch input $t\in F\cap \Omega$ near $i$ with $\Delta(t)=0$ (with $i,j$
+exclusive and all arrivals from zero origins), $j$ starts a \emph{full}
+charge (either an ordinary full distinguished-local charge or a
+same-side $3$-run crossing upgrade):
+\begin{itemize}
+\item \emph{$j$ cannot start an uncharged path:} Otherwise $g\ge 2$ and
+      $\Delta(t)=0$ force $g=d=2$ ($D\subseteq S_X$) and $I=T=0$. Both
+      $\operatorname{start}(i)$ and $\operatorname{start}(j)$ are
+      unavailable for cycle extensions. Joining their two uncharged
+      paths at their starts by $ij\in E(H[J])$ yields a single path $P'$
+      contributing at most $1$ exposure, so $M_0\ge 1+M_1$ by
+      \eqref{eq:sides-group}, where $p$ now counts the odd paths after joining. If
+      $M_0\ge 2$, then for $M_0=2$ parity
+      leaves $(p,M_1)=(0,0)$ or $(1,1)$ (with equality in $e-a=2$ on
+      $S_X$), so two avoiding odd cycles cannot both expose in the sole
+      exterior group, forcing at least one avoiding odd cycle to be
+      local in $X$ (or $M_0\ge 3$) and giving $L\ge 8$ against at most
+      $2(2+2)-2=6$ available roles, contradicting $T=0$. Thus $M_0=1, M_1=0$, and
+      $P'$ is odd (so one of the two original paths starting at $i,j$ is
+      the unique odd path $P$ and the other is even). By
+      Lemma~\ref{lem:runs}(3) at $I=0$ applied to the joined path $P'$,
+      both far-end chains of $P'$ miss $S_X$ and the unmatched group of $O$ and are distinct
+      from $\operatorname{start}(i),\operatorname{start}(j)$ (even if an
+      original path is a singleton, its end role differs from its start
+      role), leaving at most $4$ roles for $O$. Hence $L(O)\le 4$, so
+      $O$ lies outside $X$; exposing a vertex of $O$ and keeping the
+      even original path matched internally forces no matching edge to
+      cross out of $X$ (as in the proof of Lemma~\ref{lem:runs}(2)), so
+      both endpoints of the original odd path $P$ are local in $X$,
+      contradicting that $P$ starts at the distinguished vertex $i$ or
+      $j$.
+\item \emph{$j$ cannot start a half charge:} Otherwise $I\ge 1$, so
+      $\Delta(t)=0$ and $g\ge 1$ force $d=2$ ($D\subseteq S_X$), $g=1$, and
+      $T+T_1+I=2$ ($I\in\{1,2\}, T\le 1, T_1=0$). At most $5$ roles are
+      available for cycle extensions (as $\operatorname{start}(j)$ is
+      unavailable) plus $T\le 1$, ruling out $M_0\ge 2$ ($L\ge 8$).
+      Thus $p=g=M_0=1, M_1=0$: $P$ starts at distinguished $i$, and $O$
+      is the sole avoiding odd cycle. Exposing $i$ shows $i\notin S_X$
+      (so $i$ is exterior), $O$ is local in an unmatched odd component
+      $E$ of $X$ ($L(O)\ge 5$), and no matching edge crosses out of $X$.
+      By Lemma~\ref{lem:runs}(3), in the case of arbitrary $I$, neither chain of $P$ reaches $E$, forcing
+      $T\ge 1$. Hence $T=I=1, T_1=0$, $O$ is a pentagon ($5$ arrows,
+      $4$ extensions from $S_X$ directly or into $E$), and $E$ is
+      eligible. No mixed charge arrives ($r=0$). Let $h=h_X$ count
+      ordinary full charges in $X$. If $j\notin S_X$, then the sole half
+      charge (containing $j$, and not crossing out of $X$) misses both
+      $S_X$ and $E$; thus only the $h$ ordinary charges touch $S_X$,
+      giving $4+2h\le 4+h\implies h=0$, and eligibility of $E$ forbids
+      an internal charge of $E$ with adjacent flanks $D$, contradicting
+      $4$ direct extensions from $D$. If $j\in S_X$, then the sole half
+      charge is distinguished-local in $X$ (no matched crossing or
+      internal $S_X$ match), say with $f_X$ flanks in $S_X$; besides the
+      $4$ roles for $E$, $2h$ ordinary flanks, and $f_X$ flanks of the
+      half charge, $\operatorname{start}(j)$ is unavailable for $E$ and
+      cannot be suppressed inside $X$ (Lemma~\ref{lem:patch}(2)), giving
+      \[
+       4+2h+1+f_X\le 4+h+1\implies h=f_X=0.
+      \]
+      Since $f_X=0$, the flank beyond the half charge's local endpoint
+      is local (no crossing flank is possible, as that requires a
+      distinguished flank beyond the local endpoint), so the half charge
+      is a single-distinguished $d=1$ charge with both flanks in its
+      eligible outward-matched local component $N\ne E$. Since neither
+      endpoint of $P$ lies in $N$, the local role count in $N$ (as in
+      Case~4 of the weak proof) forces an internal full charge of $N$ to
+      consume two extra $S_X$ flanks, contradicting $f_X=0$.
+\end{itemize}
+This proves that $j$ starts a full charge from a zero-origin odd cycle
+avoiding the edge $ij$ (by exclusivity of $i$ and the two-predecessor
+exclusion of Lemma~\ref{lem:patch}(2)(b)). Now pick any crossing $H$-edge
+$i_0 j$. If the full charge at $j$ is a crossing upgrade, then $j$ has
+two distinct distinguished $H$-neighbors on that pentagon both distinct
+from $i_0$ (giving $3$ distinguished $H$-neighbors of $j$). Otherwise it
+is an ordinary full distinguished-local charge on $j$'s side, supplying
+an internal distinguished $H$-neighbor $u_1$ of $j$ (distinct from
+crossing $i_0$). Re-applying the claim to the ordered edge $u_1 j$: a
+crossing upgrade gives two distinct distinguished $H$-neighbors of $j$
+both distinct from $u_1$ (at least one distinct from $i_0$, giving $3$
+in all), and an ordinary full charge gives a second internal
+distinguished $H$-neighbor $u_2\ne u_1$ of $j$ (by the two-predecessor
+exclusion), so $\{i_0,u_1,u_2\}$ are $3$ distinct distinguished
+$H$-neighbors of $j$.
+
+\emph{Step 2: Conclusion.}
+Let $i$ be the distinguished vertex with at least $3$ distinguished
+$H$-neighbors just obtained (keeping the singleton target with $3$
+neighbors on distinct other sides whenever a five-singleton or mixed
+upgrade occurs at some zero origin). If $i$ ever serves twice in any
+upgrade across any finite sample, let $c$ be its unique double target
+(Lemma~\ref{lem:geom-sides}(2)); otherwise let $c$ be its short partner
+if one exists. When $c$ exists, choose an open patch $\Omega\subset U$ near
+$(1-\varepsilon)i+\varepsilon c$ ($\varepsilon>0$ small) off translate
+boundaries so that for every $H$-neighbor $j\ne c$ of $i$ and a fixed
+normalized affine $f$ with $f(c)=1, f(j)=0$ (having $f(i)<1$), we have
+$f(t)>f(i)$ on $\Omega$, and $i$ together with all but at most one
+$H$-neighbor of $i$---in particular at least two distinguished
+$H$-neighbors $j_1,j_2$ (on distinct other sides when a mixed or
+five-singleton upgrade exists)---are exclusive (Lemma~\ref{lem:patch});
+if $c$ does not exist, choose $\Omega$ near $i$ with the same exclusivity.
+Pick an active patch input $t\in F\cap \Omega$ with $\Delta(t)=0$ whose arriving charges
+all come from zero origins.
+
+By Lemma~\ref{lem:patch}(2), $i$ starts an uncharged path ($g\ge 1$),
+cannot extend any cycle arrow, and cannot be suppressed by any directed
+cycle (allowing for suppression by a half-paying path arrow or for
+$\operatorname{start}(i)$ extending the second arrow of its own path,
+which still leaves $\operatorname{start}(i)$ an unsuppressed start role
+unavailable for cycles). Every exclusive $H$-neighbor $j$ of $i$ has
+$\operatorname{start}(j)$ unsuppressed and unavailable for cycle
+extensions.
+\begin{itemize}
+\item \emph{Eliminating $I>0$:} If $g=d$, then $I=T=0$. Otherwise $g\ge 1$
+      forces $d=2, g=1$ ($D\subseteq S_X$). At most $4$ cycle extensions
+      (excluding $\operatorname{start}(j_1),\operatorname{start}(j_2)$)
+      and $2$ transfers rule out $M_0\ge 2$, so $P$ starts at $i$ and
+      there is a unique avoiding odd cycle $O$. Exposing $i$ shows
+      $i\notin S_X$, $O$ is local in an unmatched component $E$ of $X$,
+      and no matching edge crosses out of $X$. By Lemma~\ref{lem:runs}(3),
+      in the case of arbitrary $I$, $P$'s chains
+      miss $E$, forcing $T\ge 1$. If $I>0$, then $T=I=1, T_1=0$, $O$ is
+      a pentagon ($5$ arrows, $4$ extensions), so $\operatorname{start}(i)$
+      must be suppressed by the sole half arrival $\eta$ (leaving only
+      $\operatorname{start}(j_1),\operatorname{start}(j_2)$ as the $2$
+      terminal roles not serving $O$). Since $i\notin X$ is a flank of
+      $\eta$, $\eta$ cannot lie wholly in $E$. Any mixed charge (or $\eta$ itself
+      if touching $S_X$, whose flank $i\notin X$ forces its local-end
+      flank to be in $S_X$) maps an exterior role into an
+      outward-matched local component of $X$, producing a local terminal
+      role outside $E$, which cannot equal the distinguished starts
+      $j_1,j_2$. Hence no mixed charge and not $\eta$ touches $S_X$, so all
+      $h$ charges touching $S_X$ are ordinary full, giving
+      $4+2h\le 4+h\implies h=0$ and contradicting eligibility of $E$.
+      Thus $I=0$.
+\item \emph{Both $j_1,j_2$ start ordinary full charges:} With $I=0$,
+      counting $i$ together with all exclusive $H$-neighbors of $i$
+      gives $\deg_{H[J]}(i)\le d+g\le 4$, and at most $2(d+g)-3+T\le 5$
+      selected arrows lie on avoiding odd cycles ($M_0\le 1$). Neither
+      $j_1$ nor $j_2$ can start an uncharged path (by the exact
+      joined-path argument of Step~1, which also works with mixed
+      charges at $I=0$). Neither charge $j\to a$ ($j\in\{j_1,j_2\}$) can
+      be an upgrade (crossing upgrade or mixed charge): at its zero
+      origin $s=t+l(a-j)$, its pentagon misses $i$ (exclusivity of $i$,
+      two-predecessor exclusion of $j\to i$, and triangle-freeness) and
+      $i$ cannot lie on its odd path $P$ (else $i$ would have $2$ local
+      neighbors in addition to its $3$ distinguished $H$-neighbors,
+      contradicting $\deg_{H[J]}(i)\le 4$). By the zero-origin structure, $i$
+      is in a reciprocal pair or is an inactive label that serves twice at $s$, so $c$ exists and
+      $c\ne j$ (as $j$'s incident arrow transfers), and $s-i$ lights
+      $c$; yet $f(s)=f(t)+lf(a)\ge f(t)>f(i)$ with $f(c)=1$ precludes
+      $s-i$ lighting $c$. Hence both $j_1$ and $j_2$ start ordinary full
+      distinguished-local charges.
+\item \emph{Contradiction when some $j\in\{j_1,j_2\}$ lies on a side
+      $Y\ne X$:} Let $k$ count charged crossing endpoints in $S_Y$ and
+      $h,r$ the ordinary and mixed charges on $Y$. We claim $k$ plus the
+      number of uncharged distinguished endpoint roles in $S_Y$
+      excluding $\operatorname{start}(i)$ is at most $1$:
+      \begin{itemize}
+      \item if $p=2$, expose $i$ (necessarily exterior; the second odd
+            path has both ends local in $X$, and exposing the far end of
+            $i$'s path if distinguished forces $k=0$ on its side);
+      \item if $p=1$ and $L(O)<5$, then $O$ is exterior, $P$ is local in
+            $X$, and $i$ starts the even path $P_0$. Expose a
+            distinguished vertex on $O$, leaving at most $1$ matched
+            crossing per other side. If $i\in S_X$, matching $P_0$
+            consecutively starting with $i$ keeps $P_0$ inside $X$ (no
+            matched crossing at $X$), so $P_0$ has no endpoint in $S_Y$.
+            If $i\notin S_X$ and $P_0$'s far end is distinguished on a
+            side with a charged crossing, all other distinguished
+            matches there are local, so matching $P_0$ consecutively from
+            its far end stays on that side and ends at a local vertex,
+            contradicting distinguished $i$;
+      \item if $p=1$ and $L(O)=5$, note first that $i\notin S_X$ (if
+            $i\in S_X$, then $i$ starts the even path $P_0$ with
+            $g=d=2,T=0$, and matching $P_0$ consecutively starting with
+            $i$ puts its far end in an outward-matched odd group; its
+            role chain plus $P$'s two endpoint chains plus
+            $\operatorname{start}(i)$ leave at most $4$ roles for $O$,
+            contradicting $L(O)=5, T=0$). Since $P$'s two chains cannot
+            serve $O$ (Lemma~\ref{lem:runs}(3)), both must terminate
+            among the $3$ unavailable distinguished starts (leaving at
+            most $3$ roles at $g=1$ or $5$ at $g=2$ for $O$), so neither
+            endpoint of $P$ can be local, forcing both ends of $P$ to be
+            distinguished outside $X$ and $O$ local in $X$ (no matched
+            crossing at $X$). Any even path $P_0$ must supply a role
+            serving $O$ (since $D$ gives $4$), so $P_0$ cannot have a
+            distinguished endpoint outside $X$: no chain starting
+            outside $X$ can reach $E$ at $I=0$ (any mixed entry into $X$
+            is trapped in an outward-matched local component), and
+            pairing $P_0$ consecutively starting from that exterior
+            distinguished endpoint shows that if $P_0$ enters $X$ its
+            first entry is on an unmatched edge to $S_X$ and thereafter
+            every even position stays in an outward-matched local
+            component by simplicity, so the opposite end of $P_0$ also
+            lies outside $X$ or in an outward-matched local component
+            distinct from $E$ and cannot reach $E$ either. Hence $i$
+            starts $P$, and exposing either end of $P$ proves the claim.
+      \end{itemize}
+      Therefore $S_Y$ has at most $h+r+1$ candidate roles excluding
+      $\operatorname{start}(i)$, and the charged start $j$ itself is
+      unavailable, giving $2h+r\le h+r$, contradicting $h\ge 1$.
+\item \emph{Contradiction when both $j_1,j_2$ lie in $S_X$:} Here no
+      five-singleton or mixed upgrade occurs at any zero origin (else
+      $j_1,j_2$ lie on distinct sides), so $r=0$, and $h=h_X\ge 2$.
+      \begin{itemize}
+      \item If $p=2$, exposing $i$ (necessarily exterior) leaves no
+            charged crossing at $X$ and no uncharged endpoint in $S_X$.
+      \item If $p=1$ and $L(O)<5$, then $O$ is exterior, $P$ is local in
+            $X$, no matched crossing touches $X$, and $i$ starts the
+            even path $P_0$. Matching $P_0$ consecutively starting with $i$
+            (if $i\in S_X$, or after $P_0$'s first unmatched entry into
+            $S_X$ if $i\notin X$) keeps every subsequent even-indexed
+            vertex of $P_0$ in an outward-matched local component of $X$
+            by simplicity, so $P_0$'s far end is not in $S_X$, while a
+            possible $\operatorname{start}(i)\in S_X$ is unsuppressed.
+      \end{itemize}
+      In both cases $S_X$ has $4+h$ candidate roles excluding
+      $\operatorname{start}(i)$, of which $\operatorname{start}(j_1)$
+      and $\operatorname{start}(j_2)$ are unavailable, giving
+      $2h\le 4+h-2\implies h=2$. Thus all $4$ flanks of the two ordinary
+      full charges must lie on the adjacent pair $D$, contradicting
+      nonadjacency of ordinary full flanks.
+
+      Finally, if $p=1$ and $L(O)=5$, then as in the $Y\ne X$ case
+      $i\notin S_X$, both ends of $P$ are distinguished outside $X$, $O$
+      is local in $E\subseteq X$, and no charged crossing touches $X$.
+      If $g=1$, then $T+T_1=2$ allows $T\le 2$, so $O$ needs at least
+      $3$ roles from $S_X$, giving $2h+2+3\le 4+h$, impossible. If $g=2$
+      ($T=0$), letting $u,v\ge 0$ ($u+v\le 2$) be the numbers of
+      endpoints of $P_0$ in $S_X$ and $E$ respectively, $O$ needs at least
+      $5-v$ roles from $S_X$, giving
+      \[
+       2h+2+(5-v)\le 4+h+u\implies h+3\le u+v\le 2,
+      \]
+      contradicting $h\ge 2$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:sides} and
+Theorem~\ref{thm:decomp}(2).
+\end{proof}
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AHZ} D. Aiger, S. Har-Peled and G. \v{Z}u\v{z}i\'c, \emph{Hadwiger's covering
+conjecture in three dimensions}, arXiv:2611.32334 (2026).
+\bibitem{Be} C. Berge, \emph{Sur le couplage maximum d'un graphe}, C. R. Acad. Sci. Paris \textbf{247} (1958), 258--259.
+\bibitem{Bo} V. G. Boltyanski, \emph{The problem of illuminating the boundary of a convex body},
+Izv. Mold. Fil. Akad. Nauk SSSR (1960), no.~10 (76), 77--84 (in Russian).
+\bibitem{DG} L. Danzer and B. Gr\"unbaum, \emph{\"Uber zwei Probleme
+bez\"uglich konvexer K\"orper von P. Erd\H{o}s und von V. L. Klee},
+Math. Z. \textbf{79} (1962), 95--99.
+\bibitem{Ed} J. Edmonds, \emph{Paths, trees, and flowers}, Canad. J. Math. \textbf{17} (1965), 449--467.
+\bibitem{Ga} T. Gallai, \emph{Maximale Systeme unabh\"angiger Kanten}, Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl. \textbf{9} (1964), 401--413.
+\bibitem{D} D. Goel, \emph{Hadwiger's (1957) illumination conjecture holds for polytopes where no direction
+illuminates three vertices}, version 2, 2026, \href{https://doi.org/10.5281/zenodo.25725662}{doi:10.5281/zenodo.25725662}.
+\bibitem{GM} I. Ts. Gohberg and A. S. Markus, \emph{A problem on covering of convex figures by similar figures},
+Izv. Mold. Fil. Akad. Nauk SSSR (1960), no.~10 (76), 87--90 (in Russian).
+\bibitem{Go} Y. Gorodzha, \emph{Fractional illumination and the optimal exponential rate in
+Hadwiger's covering conjecture}, arXiv:2609.23913v1 (2026).
+\bibitem{H} H. Hadwiger, \emph{Ungel\"oste Probleme, Nr. 20}, Elem. Math. \textbf{12} (1957), 121.
+\bibitem{Ko} S. Korsky, \emph{Illuminating convex bodies with $O(d2^d)$ directions}, Hexagon 2612.07713v1 (2026).
+\bibitem{L} F. W. Levi, \emph{\"Uberdeckung eines Eibereiches durch Parallelverschiebung seines offenen Kerns},
+Arch. Math. (Basel) \textbf{6} (1955), 369--370.
+\bibitem{Tu} W. T. Tutte, \emph{The factorization of linear graphs}, J. London Math. Soc. \textbf{22} (1947), 107--111.
+\end{thebibliography}
+
+\end{document}
